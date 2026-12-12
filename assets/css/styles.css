@@ -246,9 +246,11 @@ code, pre { font-family: var(--font-mono); }
   border-radius: 10px;
   font-family: var(--font-mono);
   font-size: .85rem;
-  color: #fff;
-  background: linear-gradient(135deg, var(--blue), var(--cyan));
-  box-shadow: 0 6px 20px -6px rgba(56, 189, 248, .7);
+  font-weight: 700;
+  color: var(--blue-bright);
+  background: var(--bg-navy);
+  border: 2px solid var(--blue);
+  box-shadow: 0 6px 20px -6px rgba(59, 130, 246, .6);
 }
 .brand-dot { color: var(--cyan); }
 
