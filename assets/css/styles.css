@@ -952,3 +952,54 @@ body, p, li, td, th, label, span, small, a, h1, h2, h3, h4, h5, h6,
 .nav-link:not(.is-active) { color: #ffffff; }
 .placeholder, .placeholder-link { color: #ffffff; text-decoration: underline dotted; }
 .brand-dot, .t-prompt, .typed, .terminal-title { color: #ffffff; }
+
+/* ==========================================================
+   Cream background with black text and outlines.
+   ========================================================== */
+:root {
+  --cream: #f5efdc;
+  --ink: #000000;
+}
+body, .site-body, main, .section, .section--alt, footer, .site-header, .hero {
+  background-color: var(--cream) !important;
+  background-image: none !important;
+}
+.section, .section--alt, .site-header { border-color: #000 !important; }
+.site-header { border-bottom: 1px solid #000; }
+body, p, li, td, th, label, span, small, a, h1, h2, h3, h4, h5, h6,
+.lead, .section-lead, .muted, .t-out, .timeline p, .project-body p,
+.field input, .field textarea, .field label, .faq-question, .nav-link,
+.brand-text, .brand-dot, .typed, .section-kicker, .eyebrow, .gradient-text {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink);
+}
+.field input, .field textarea { background: transparent; border-color: #000; }
+.field input::placeholder, .field textarea::placeholder { color: #555; }
+.nav-link.is-active { color: var(--ink) !important; border-bottom-color: #000; }
+.btn, .btn-primary, .btn-ghost, .nav-cta {
+  border-color: #000 !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  background: transparent !important;
+}
+.btn:hover, .btn-primary:hover, .btn-ghost:hover, .nav-cta:hover {
+  background: #000 !important;
+  color: var(--cream) !important;
+  -webkit-text-fill-color: var(--cream);
+  border-color: #000 !important;
+}
+.nav-link:hover { color: #000 !important; -webkit-text-fill-color: #000; }
+.glass, .project-card, .skill-card, .about-card, .timeline-item {
+  background: #fffdf5 !important;
+  border-color: #000 !important;
+}
+.glass:hover, .project-card:hover, .skill-card:hover { border-color: #000 !important; }
+.tags li { border-color: #000 !important; color: #000 !important; background: transparent !important; }
+.brand-mark { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+.terminal, .terminal-bar, .terminal-body { background: #1a1a1a !important; }
+.terminal, .terminal *:not(.t-prompt) { color: #f5f5f5; }
+.terminal-bar span { background: #555 !important; }
+.t-prompt { color: #fff; }
+.placeholder, .placeholder-link { color: #000 !important; }
+.terminal, .terminal * { color: #f5f5f5 !important; -webkit-text-fill-color: #f5f5f5; }
+.terminal .t-prompt { color: #fff !important; }
