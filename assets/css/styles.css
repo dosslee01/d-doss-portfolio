@@ -894,3 +894,39 @@ a:hover { color: #fff; }
 .glass:hover, .project-card:hover, .skill-card:hover { border-color: #fff; transform: none; box-shadow: none; }
 .tags li { border-radius: 40px; border: 1px solid #5a5a5a; background: transparent; text-transform: uppercase; font-size: .72rem; letter-spacing: 1px; }
 .gradient-text { color: #fff; }
+
+/* ==========================================================
+   Background and button parity with reference style.
+   Pure black page, white outlined pills (46px line height,
+   18px / 500 weight, 30px side padding), no fills until hover.
+   ========================================================== */
+body, .site-body, main, .section, .section--alt, footer {
+  background-color: #000;
+  background-image: none;
+}
+.section, .section--alt { border-top: 1px solid #262626; }
+.hero, .site-header { background: #000; }
+.btn, .btn-primary, .btn-ghost, .nav-cta {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 46px;
+  padding: 0 30px;
+  min-height: 0;
+  height: auto;
+  border: 2px solid #fff;
+  border-radius: 40px;
+  background: transparent;
+  color: #fff !important;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.nav-cta { font-size: 16px; line-height: 46px; padding: 0 30px; }
+.btn:hover, .btn-primary:hover, .btn-ghost:hover, .nav-cta:hover {
+  background: #fff;
+  color: #000 !important;
+  border-color: #fff;
+  box-shadow: none;
+  transform: none;
+}
