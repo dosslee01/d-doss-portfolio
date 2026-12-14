@@ -930,3 +930,25 @@ body, .site-body, main, .section, .section--alt, footer {
   box-shadow: none;
   transform: none;
 }
+
+/* ==========================================================
+   Pure white text everywhere (no grey or blue tints).
+   ========================================================== */
+:root {
+  --text: #ffffff;
+  --text-soft: #ffffff;
+  --muted: #ffffff;
+  --blue-bright: #ffffff;
+  --cyan: #ffffff;
+  --placeholder: #ffffff;
+}
+body, p, li, td, th, label, span, small, a, h1, h2, h3, h4, h5, h6,
+.lead, .section-lead, .muted, .t-out, .terminal-body, .timeline p, .project-body p,
+.field input, .field textarea, .field label, .faq-question, .nav-link {
+  color: #ffffff;
+}
+.field input::placeholder, .field textarea::placeholder { color: #bdbdbd; }
+.nav-link:hover, .btn:hover, .btn-primary:hover, .btn-ghost:hover { color: #000 !important; }
+.nav-link:not(.is-active) { color: #ffffff; }
+.placeholder, .placeholder-link { color: #ffffff; text-decoration: underline dotted; }
+.brand-dot, .t-prompt, .typed, .terminal-title { color: #ffffff; }
