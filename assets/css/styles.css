@@ -5,30 +5,27 @@
 
 /* ---------- Design tokens ---------- */
 :root {
-  --bg: #05070d;
-  --bg-navy: #0a1628;
-  --bg-navy-2: #0f1f3d;
-  --surface: rgba(15, 31, 61, 0.55);
-  --surface-strong: rgba(12, 24, 48, 0.85);
-  --border: rgba(96, 165, 250, 0.16);
-  --border-strong: rgba(96, 165, 250, 0.38);
-
-  --blue: #3b82f6;
-  --blue-bright: #60a5fa;
-  --cyan: #38bdf8;
-  --blue-deep: #1d4ed8;
-
-  --text: #e6edf7;
-  --text-soft: #b6c4d9;
-  --muted: #7d8ca6;
-  --placeholder: #f2c46d;
-
+  /* Monochrome palette: black, white and greys only */
+  --bg: #000000;
+  --bg-navy: #0a0a0a;
+  --bg-navy-2: #101010;
+  --surface: rgba(255, 255, 255, 0.02);
+  --surface-strong: rgba(10, 10, 10, 0.92);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.4);
+  --blue: #ffffff;
+  --blue-bright: #ffffff;
+  --cyan: #d4d4d4;
+  --blue-deep: #e5e5e5;
+  --text: #f5f5f5;
+  --text-soft: #a3a3a3;
+  --muted: #737373;
+  --placeholder: #d4d4d4;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --radius: 16px;
-  --radius-sm: 10px;
-  --shadow-glow: 0 0 0 1px var(--border), 0 20px 50px -20px rgba(59, 130, 246, 0.45);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-glow: 0 0 0 1px var(--border);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-h: 72px;
   --container: 1180px;
@@ -51,9 +48,7 @@ body {
   font-size: 1rem;
   line-height: 1.7;
   color: var(--text);
-  background: radial-gradient(1200px 700px at 85% -10%, var(--bg-navy-2) 0%, transparent 60%),
-              radial-gradient(900px 600px at -10% 30%, #0b1b36 0%, transparent 60%),
-              var(--bg);
+  background: var(--bg);
   background-attachment: fixed;
   min-height: 100vh;
   overflow-x: hidden;
@@ -818,3 +813,46 @@ code, pre { font-family: var(--font-mono); }
 .not-found-inner { display: flex; flex-direction: column; align-items: center; }
 .not-found .hero-lead { margin-inline: auto; }
 .not-found .hero-actions { justify-content: center; }
+
+
+/* ==========================================================
+   Minimal black & white overrides
+   Removes gradients, glows and background orbs.
+   ========================================================== */
+.bg-canvas { display: none; }
+.gradient-text { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+.btn-primary, .nav-cta {
+  background: #fff;
+  color: #000 !important;
+  border-color: #fff;
+  box-shadow: none;
+}
+.btn-primary:hover, .nav-cta:hover { background: #d4d4d4; color: #000 !important; box-shadow: none; filter: none; }
+.btn-ghost { background: transparent; }
+.btn-ghost:hover { background: rgba(255, 255, 255, .06); }
+.brand-mark {
+  background: #000;
+  color: #fff;
+  border: 1px solid #fff;
+  box-shadow: none;
+}
+.site-header.is-scrolled { background: rgba(0, 0, 0, .9); box-shadow: 0 1px 0 var(--border); }
+.nav-link::after, .scroll-progress { background: #fff; }
+.timeline::before { background: #404040; }
+.timeline-dot { background: #000; border-color: #fff; box-shadow: none; }
+.terminal { box-shadow: none; background: #050505; }
+.terminal-bar span, .terminal-bar span:nth-child(1), .terminal-bar span:nth-child(2), .terminal-bar span:nth-child(3) { background: #404040; }
+.tags li { background: transparent; border-color: var(--border-strong); color: var(--text-soft); }
+.skill-icon { background: #0a0a0a; border-color: var(--border-strong); color: #fff; }
+.skill-card:hover, .project-card:hover { box-shadow: none; }
+.project-media { background: #0a0a0a; }
+.project-media::after { display: none; }
+.glass { background: #050505; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.field input:focus, .field textarea:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, .15); }
+.typed, .section-kicker, .eyebrow { color: #d4d4d4; }
+.t-out, .terminal-body { color: #d4d4d4; }
+.t-prompt { color: #fff; }
+.t-cursor { background: #fff; }
+.terminal-bar { background: #0a0a0a; border-bottom-color: var(--border); }
+.tags li { color: #d4d4d4; }
+.hero-role, .typed { color: #fff; }
