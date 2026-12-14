@@ -242,10 +242,10 @@ code, pre { font-family: var(--font-mono); }
   font-family: var(--font-mono);
   font-size: .85rem;
   font-weight: 700;
-  color: var(--blue-bright);
-  background: var(--bg-navy);
-  border: 2px solid var(--blue);
-  box-shadow: 0 6px 20px -6px rgba(59, 130, 246, .6);
+  color: #fff;
+  background: #000;
+  border: 2px solid #fff;
+  box-shadow: none;
 }
 .brand-dot { color: var(--cyan); }
 
@@ -856,3 +856,41 @@ code, pre { font-family: var(--font-mono); }
 .terminal-bar { background: #0a0a0a; border-bottom-color: var(--border); }
 .tags li { color: #d4d4d4; }
 .hero-role, .typed { color: #fff; }
+
+/* ==========================================================
+   Match reference style: Ubuntu type, outlined pill buttons,
+   uppercase spaced nav, thin grey dividers, corner-cut cards.
+   ========================================================== */
+:root {
+  --font-sans: "Ubuntu", sans-serif;
+  --font-display: "Ubuntu", sans-serif;
+  --radius: 20px;
+  --radius-sm: 8px;
+}
+body { font-family: var(--font-sans); letter-spacing: .3px; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); letter-spacing: 1px; }
+a:hover { color: #fff; }
+.site-header { border-bottom: 1px solid #5a5a5a; }
+.nav-link { text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; font-weight: 500; }
+.nav-link::after { display: none; }
+.nav-link.is-active { color: #fff; border-bottom: 1px solid #fff; }
+.btn, .btn-primary, .btn-ghost, .nav-cta {
+  border-radius: 40px;
+  border: 2px solid #fff;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+.btn-primary, .nav-cta { background: transparent; color: #fff !important; }
+.btn-primary:hover, .nav-cta:hover, .btn:hover { background: #fff; color: #000 !important; border-color: #fff; }
+.btn-ghost:hover { background: #fff; color: #000; }
+.section-kicker, .eyebrow { text-transform: uppercase; letter-spacing: 3px; color: #fff; font-weight: 500; border-bottom: 1px solid #5a5a5a; padding-bottom: 6px; display: inline-block; }
+.glass, .project-card, .skill-card, .about-card, .timeline-item, .terminal {
+  background: #0f0f0f;
+  border: 1px solid #262626;
+  border-radius: 20px 0 20px 20px;
+  box-shadow: none;
+}
+.glass:hover, .project-card:hover, .skill-card:hover { border-color: #fff; transform: none; box-shadow: none; }
+.tags li { border-radius: 40px; border: 1px solid #5a5a5a; background: transparent; text-transform: uppercase; font-size: .72rem; letter-spacing: 1px; }
+.gradient-text { color: #fff; }
