@@ -32,6 +32,7 @@ body {
   line-height: 1.65;
   color: var(--ink);
   background: var(--bg);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -296,4 +297,30 @@ h3 { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); line-height
 }
 @media (max-width: 380px) {
   .brand-text { display: none; }
+}
+
+/* ---------- Water background: slow drifting grayscale ripples ---------- */
+body { position: relative; isolation: isolate; }
+body::before, body::after {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 30% 35%, rgba(23, 26, 24, .035) 0 1.5px, transparent 1.5px 160px),
+    repeating-radial-gradient(circle at 72% 68%, rgba(23, 26, 24, .025) 0 1.5px, transparent 1.5px 210px);
+  animation: ripple-a 26s ease-in-out infinite alternate;
+}
+body::after {
+  background:
+    repeating-radial-gradient(circle at 60% 15%, rgba(133, 139, 135, .05) 0 2px, transparent 2px 240px);
+  animation: ripple-b 34s ease-in-out infinite alternate;
+}
+@keyframes ripple-a {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+@keyframes ripple-b {
+  0% { transform: translate3d(2%, 1%, 0) scale(1.02); }
+  100% { transform: translate3d(-3%, -2%, 0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
 }
