@@ -139,10 +139,6 @@ h3 { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); line-height
 .hero-content { min-width: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 .hero-visual { position: relative; min-width: 0; display: grid; gap: 22px; justify-items: center; }
-.orb3d { width: min(100%, 440px); aspect-ratio: 1; filter: drop-shadow(0 30px 40px rgba(23, 26, 24, .12)); animation: float 9s var(--ease) infinite; }
-.orb3d .spin { transform-origin: 200px 200px; animation: rotate 38s linear infinite; }
-@keyframes float { 50% { transform: translateY(-10px); } }
-@keyframes rotate { to { transform: rotate(360deg); } }
 
 .terminal { width: min(100%, 440px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow); overflow: hidden; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .terminal:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(23, 26, 24, .3); }
@@ -276,8 +272,7 @@ h3 { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); line-height
   .hero { padding-bottom: 120px; }
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .hero-content { order: -1; }
-  .orb3d { width: min(100%, 300px); }
-  .terminal { width: 100%; }
+    .terminal { width: 100%; }
   .nav-toggle { display: block; }
   .nav-menu {
     position: fixed; inset: var(--nav-h) 0 0 0; flex-direction: column; justify-content: center; gap: 28px;
