@@ -325,117 +325,117 @@ body::after {
   body::before, body::after { animation: none; }
 }
 /* =========================================================
-   CHROME LIQUID THEME
-   Slow-flowing, medium-intensity metallic background.
-   Visual-only overrides: existing page structure and content stay unchanged.
+   CHROME WATER THEME
+   Slow, continuous water-like waves with dark silver reflections.
+   Existing page content and layout are preserved.
    ========================================================= */
 :root {
   color-scheme: dark;
-  --bg: #050607;
-  --surface: rgba(17, 20, 23, .74);
-  --ink: #f1f4f6;
-  --ink-soft: #aab2b8;
-  --line: rgba(222, 231, 237, .20);
-  --btn: #dce2e6;
-  --btn-ink: #101316;
-  --shadow: 0 2px 10px rgba(0,0,0,.42), 0 18px 48px -26px rgba(210,224,232,.20);
+  --bg: #05080b;
+  --surface: rgba(12, 18, 23, .68);
+  --ink: #f2f6f8;
+  --ink-soft: #aab8c1;
+  --line: rgba(210, 229, 239, .19);
+  --btn: #dce7ec;
+  --btn-ink: #10171c;
+  --shadow: 0 2px 10px rgba(0,0,0,.42), 0 18px 48px -26px rgba(155,203,225,.20);
 }
-
-html, body { background: #050607; }
+html, body { background: #05080b; }
 body {
   position: relative;
   isolation: isolate;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 50% -18%, rgba(172,185,195,.20), transparent 52%),
-    linear-gradient(145deg, #080a0c 0%, #111519 46%, #030405 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(49,91,112,.28), transparent 58%),
+    linear-gradient(160deg, #071017 0%, #0a1821 46%, #030609 100%);
 }
 
-/* Two broad, softly distorted chrome fields create a liquid-metal effect. */
+/* Layered wave fields drift at different speeds to suggest flowing water. */
 body::before, body::after {
   content: "";
   position: fixed;
-  inset: -38%;
+  inset: -35%;
   z-index: -1;
   pointer-events: none;
   will-change: transform, background-position;
   transform-origin: center;
 }
 body::before {
-  opacity: .76;
+  opacity: .78;
   background:
-    radial-gradient(ellipse 24% 13% at 20% 28%, rgba(255,255,255,.82), transparent 72%),
-    radial-gradient(ellipse 38% 17% at 70% 30%, rgba(179,193,203,.55), transparent 73%),
-    radial-gradient(ellipse 30% 15% at 44% 76%, rgba(240,246,250,.48), transparent 72%),
-    radial-gradient(ellipse 22% 12% at 86% 78%, rgba(126,140,151,.46), transparent 74%),
-    conic-gradient(from 35deg at 48% 48%, transparent 0 12%, rgba(235,242,247,.16) 17%, transparent 25% 42%, rgba(255,255,255,.20) 49%, transparent 57% 76%, rgba(173,187,197,.16) 84%, transparent 92%);
-  background-size: 135% 135%, 145% 145%, 130% 130%, 150% 150%, 160% 160%;
-  filter: blur(25px) contrast(1.28) saturate(.72);
-  animation: chrome-liquid-drift 48s ease-in-out infinite alternate;
+    radial-gradient(ellipse 42% 12% at 18% 34%, rgba(193,225,239,.40), transparent 74%),
+    radial-gradient(ellipse 48% 14% at 76% 62%, rgba(74,142,172,.36), transparent 75%),
+    radial-gradient(ellipse 34% 10% at 52% 18%, rgba(232,244,249,.26), transparent 74%),
+    radial-gradient(ellipse 40% 13% at 36% 82%, rgba(42,102,132,.34), transparent 76%),
+    repeating-linear-gradient(172deg, transparent 0 7%, rgba(202,231,242,.055) 7.5%, transparent 9.5% 16%),
+    linear-gradient(118deg, transparent 30%, rgba(210,235,245,.10) 45%, transparent 58%);
+  background-size: 150% 150%, 145% 145%, 140% 140%, 155% 155%, 190% 190%, 160% 160%;
+  filter: blur(24px) saturate(.9);
+  animation: water-current 42s ease-in-out infinite alternate;
 }
 body::after {
-  opacity: .58;
+  opacity: .62;
   background:
-    repeating-linear-gradient(118deg, transparent 0 12%, rgba(255,255,255,.06) 13%, rgba(235,242,247,.24) 14%, rgba(95,108,119,.06) 15%, transparent 18% 28%),
-    radial-gradient(ellipse 34% 18% at 28% 62%, rgba(225,234,240,.32), transparent 74%),
-    radial-gradient(ellipse 30% 16% at 78% 18%, rgba(255,255,255,.24), transparent 74%),
-    conic-gradient(from 210deg at 62% 52%, transparent 0 22%, rgba(227,236,242,.14) 30%, transparent 39% 65%, rgba(255,255,255,.16) 74%, transparent 84%);
-  background-size: 180% 180%, 140% 140%, 150% 150%, 170% 170%;
-  filter: blur(32px) contrast(1.38);
+    repeating-radial-gradient(ellipse at 48% 52%, transparent 0 42px, rgba(199,231,244,.10) 47px, transparent 56px 100px),
+    repeating-linear-gradient(8deg, transparent 0 11%, rgba(226,242,248,.08) 12%, rgba(78,145,173,.10) 13%, transparent 16% 25%),
+    radial-gradient(ellipse 36% 16% at 24% 70%, rgba(201,231,242,.25), transparent 74%),
+    radial-gradient(ellipse 32% 14% at 82% 24%, rgba(99,166,192,.28), transparent 75%);
+  background-size: 170% 170%, 180% 180%, 145% 145%, 150% 150%;
+  filter: blur(30px) contrast(1.16);
   mix-blend-mode: screen;
-  animation: chrome-liquid-wave 58s ease-in-out infinite alternate;
+  animation: water-ripples 56s ease-in-out infinite alternate;
 }
-@keyframes chrome-liquid-drift {
+@keyframes water-current {
   0% {
-    transform: translate3d(-2.5%, -1.5%, 0) rotate(-3deg) scale(1);
-    background-position: 0% 15%, 100% 20%, 15% 90%, 80% 80%, 10% 40%;
+    transform: translate3d(-2%, -1%, 0) rotate(-2deg) scale(1);
+    background-position: 0% 20%, 100% 70%, 20% 0%, 80% 100%, 0% 40%, 10% 50%;
   }
   50% {
-    transform: translate3d(1.5%, 1.5%, 0) rotate(2deg) scale(1.055);
-    background-position: 45% 55%, 25% 70%, 80% 20%, 30% 35%, 65% 55%;
+    transform: translate3d(1.5%, 1%, 0) rotate(1deg) scale(1.055);
+    background-position: 45% 60%, 35% 20%, 80% 70%, 25% 30%, 60% 55%, 65% 30%;
   }
   100% {
-    transform: translate3d(3%, -1%, 0) rotate(5deg) scale(1.02);
-    background-position: 100% 80%, 0% 90%, 35% 10%, 100% 5%, 95% 70%;
+    transform: translate3d(3%, -1.5%, 0) rotate(3deg) scale(1.02);
+    background-position: 100% 80%, 0% 10%, 45% 100%, 100% 0%, 100% 65%, 90% 60%;
   }
 }
-@keyframes chrome-liquid-wave {
-  0% { transform: translate3d(2%, 1%, 0) rotate(3deg) scale(1.02); background-position: 0% 50%, 10% 80%, 80% 10%, 20% 30%; }
-  50% { transform: translate3d(-1.5%, -2%, 0) rotate(-2deg) scale(1.07); background-position: 55% 20%, 85% 15%, 15% 85%, 75% 65%; }
-  100% { transform: translate3d(-3%, 1.5%, 0) rotate(-5deg) scale(1.03); background-position: 100% 70%, 20% 5%, 65% 45%, 100% 90%; }
+@keyframes water-ripples {
+  0% { transform: translate3d(2%, 1%, 0) rotate(2deg) scale(1.02); background-position: 0% 50%, 10% 80%, 80% 10%, 20% 30%; }
+  50% { transform: translate3d(-1.5%, -1.5%, 0) rotate(-1deg) scale(1.07); background-position: 55% 20%, 85% 15%, 15% 85%, 75% 65%; }
+  100% { transform: translate3d(-3%, 1.5%, 0) rotate(-3deg) scale(1.03); background-position: 100% 70%, 20% 5%, 65% 45%, 100% 90%; }
 }
 
-/* Translucent graphite surfaces let a little of the moving metal show through. */
+/* Translucent dark-glass panels keep the flowing water visible behind content. */
 .site-header {
-  background: rgba(7, 9, 11, .72);
-  border-bottom-color: rgba(220, 230, 236, .12);
+  background: rgba(5, 10, 14, .72);
+  border-bottom-color: rgba(210, 229, 239, .12);
   backdrop-filter: saturate(1.15) blur(18px);
   -webkit-backdrop-filter: saturate(1.15) blur(18px);
 }
-.site-header.is-scrolled { background: rgba(7, 9, 11, .90); border-bottom-color: var(--line); }
+.site-header.is-scrolled { background: rgba(5, 10, 14, .90); border-bottom-color: var(--line); }
 .brand-mark, .nav-toggle, .terminal, .glass, .card, .skill-card, .project-card, .about-card, .contact-form {
-  background: linear-gradient(145deg, rgba(35, 40, 45, .78), rgba(10, 13, 16, .80));
+  background: linear-gradient(145deg, rgba(24, 37, 45, .72), rgba(7, 13, 18, .78));
   border-color: var(--line);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 .brand-mark, .nav-link, .brand-text, h1, h2, h3, h4, .hero-title, .hero-role, .typed, .t-out, .facts dd, .about-text p { color: var(--ink); }
 .eyebrow, .section-kicker, .meta, .org, .hero-lead, .section-intro, .contact-lead, .facts dt, .project-media span, .contact-label, .site-footer, .terminal-bar em, .skill-card p, .project-body p:not(.meta), .bullets li { color: var(--ink-soft); }
 .section + .section, .timeline::before, .facts > div, .contact-list li, .site-footer, .terminal-bar { border-color: var(--line); }
-.terminal-body, .field input, .field textarea { color: var(--ink); background: rgba(5, 7, 9, .66); }
+.terminal-body, .field input, .field textarea { color: var(--ink); background: rgba(4, 9, 13, .64); }
 .field input, .field textarea { border-color: var(--line); }
-.field input::placeholder, .field textarea::placeholder { color: #818c94; }
-.field input:focus, .field textarea:focus { background: rgba(16, 20, 24, .94); border-color: rgba(235,242,246,.62); box-shadow: 0 0 0 4px rgba(220,230,236,.08); }
-.btn-primary, .nav-cta { color: #101316; background: linear-gradient(135deg, #f0f3f5, #a6b0b8); border-color: rgba(240,245,248,.58); }
-.btn-primary:hover, .nav-cta:hover { color: #080a0c; background: linear-gradient(135deg, #fff, #c0c9cf); }
-.btn-ghost { color: var(--ink); border-color: var(--line); background: rgba(12, 15, 18, .46); }
-.btn-ghost:hover { color: #fff; background: rgba(210,220,226,.13); border-color: rgba(230,238,244,.48); }
-.project-media { background: linear-gradient(135deg, #293138, #090b0d 72%); border-bottom-color: var(--line); }
-.tags li, .skill-icon { color: var(--ink); background: rgba(12, 15, 18, .68); border-color: var(--line); }
-.timeline-dot { background: #0a0c0e; border-color: #dce2e6; }
-.link-btn { border-bottom-color: rgba(230,238,244,.68); }
-.nav-menu { background: rgba(7, 9, 11, .96); }
+.field input::placeholder, .field textarea::placeholder { color: #82939d; }
+.field input:focus, .field textarea:focus { background: rgba(12, 22, 29, .94); border-color: rgba(214,237,247,.62); box-shadow: 0 0 0 4px rgba(157,207,226,.08); }
+.btn-primary, .nav-cta { color: #10171c; background: linear-gradient(135deg, #edf5f8, #9eb9c6); border-color: rgba(235,246,250,.58); }
+.btn-primary:hover, .nav-cta:hover { color: #080d11; background: linear-gradient(135deg, #fff, #bed7e1); }
+.btn-ghost { color: var(--ink); border-color: var(--line); background: rgba(8, 17, 23, .46); }
+.btn-ghost:hover { color: #fff; background: rgba(168,210,226,.13); border-color: rgba(210,235,245,.48); }
+.project-media { background: linear-gradient(135deg, #1c3542, #071017 72%); border-bottom-color: var(--line); }
+.tags li, .skill-icon { color: var(--ink); background: rgba(8, 17, 23, .68); border-color: var(--line); }
+.timeline-dot { background: #071017; border-color: #d5e7ee; }
+.link-btn { border-bottom-color: rgba(210,235,245,.68); }
+.nav-menu { background: rgba(5, 10, 14, .96); }
 .scroll-hint, .back-top { color: var(--ink-soft); }
 .mouse { border-color: var(--ink-soft); }
 .mouse span { background: var(--ink); }
