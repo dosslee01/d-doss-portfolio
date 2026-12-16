@@ -499,3 +499,64 @@ body::after {
   100% { transform: translate3d(-3%, 1.5%, 0) rotate(-2deg) scale(1.02); background-position: 100% 70%, 20% 5%, 65% 45%, 100% 90%, 90% 80%; }
 }
 
+/* =========================================================
+   LIQUID CHROME / MERCURY MARBLE
+   Monochrome, high-contrast flowing metal inspired by reference.
+   ========================================================= */
+body {
+  background-color: #050607;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(83, 88, 92, .22), transparent 58%),
+    linear-gradient(145deg, #050607 0%, #111416 48%, #030405 100%);
+}
+body::before {
+  inset: -28%;
+  opacity: 1;
+  filter: grayscale(1) contrast(1.8) brightness(.88);
+  mix-blend-mode: screen;
+  background:
+    /* broad liquid-metal pools */
+    radial-gradient(ellipse 25% 34% at 18% 24%, #aeb2b4 0%, #55595c 18%, #17191b 38%, transparent 62%),
+    radial-gradient(ellipse 30% 24% at 78% 26%, #c3c6c8 0%, #62676a 16%, #17191b 39%, transparent 64%),
+    radial-gradient(ellipse 32% 29% at 62% 76%, #aeb3b6 0%, #4e5356 18%, #141719 42%, transparent 66%),
+    radial-gradient(ellipse 24% 32% at 20% 78%, #b9bdc0 0%, #555a5d 17%, #151719 40%, transparent 65%),
+    /* narrow chrome folds and liquid veins */
+    repeating-conic-gradient(from 28deg at 48% 52%, rgba(245,247,248,.32) 0deg, rgba(20,22,24,.92) 7deg, rgba(168,173,176,.46) 11deg, rgba(8,10,11,.96) 17deg, rgba(213,217,219,.28) 22deg, rgba(15,17,19,.92) 29deg),
+    repeating-linear-gradient(132deg, transparent 0 3.2%, rgba(232,235,237,.22) 3.5%, rgba(12,14,16,.85) 4.4%, transparent 5.8% 9.5%),
+    radial-gradient(ellipse at center, #555a5d 0%, #171a1c 60%, #050607 100%);
+  background-size: 130% 145%, 145% 130%, 135% 145%, 140% 130%, 170% 170%, 180% 180%, 100% 100%;
+  background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 50% 50%, 50% 50%, center;
+  animation: chrome-flow 30s ease-in-out infinite alternate;
+}
+body::after {
+  inset: -18%;
+  opacity: .82;
+  filter: grayscale(1) contrast(2.15) brightness(1.08);
+  mix-blend-mode: screen;
+  background:
+    repeating-radial-gradient(ellipse at 52% 48%, transparent 0 22px, rgba(240,243,245,.25) 24px, rgba(15,17,19,.86) 29px, transparent 34px 58px),
+    repeating-conic-gradient(from 210deg at 55% 45%, transparent 0deg, rgba(231,235,237,.26) 5deg, rgba(8,10,12,.82) 10deg, transparent 16deg, rgba(182,187,190,.18) 22deg, transparent 28deg),
+    linear-gradient(115deg, transparent 22%, rgba(238,241,243,.25) 39%, rgba(12,14,16,.65) 47%, transparent 62%);
+  background-size: 155% 155%, 165% 165%, 160% 160%;
+  animation: chrome-ripple 22s ease-in-out infinite alternate;
+}
+@keyframes chrome-flow {
+  0% {
+    transform: translate3d(-2.5%, -1.5%, 0) rotate(-2deg) scale(1.02);
+    background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 20% 30%, 10% 40%, center;
+  }
+  50% {
+    transform: translate3d(1.5%, 1%, 0) rotate(1deg) scale(1.08);
+    background-position: 45% 55%, 55% 30%, 35% 55%, 65% 40%, 65% 55%, 55% 60%, center;
+  }
+  100% {
+    transform: translate3d(3%, -1%, 0) rotate(3deg) scale(1.04);
+    background-position: 100% 80%, 0% 100%, 0% 10%, 100% 0%, 90% 70%, 100% 80%, center;
+  }
+}
+@keyframes chrome-ripple {
+  0% { transform: translate3d(2%, 1%, 0) rotate(2deg) scale(1); background-position: 0% 50%, 10% 80%, 80% 10%; }
+  50% { transform: translate3d(-1.5%, -1%, 0) rotate(-1deg) scale(1.06); background-position: 55% 20%, 85% 15%, 15% 85%; }
+  100% { transform: translate3d(-3%, 1.5%, 0) rotate(-3deg) scale(1.025); background-position: 100% 70%, 20% 5%, 65% 45%; }
+}
+
