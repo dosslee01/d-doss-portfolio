@@ -24,7 +24,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 12px); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
+section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 body {
   margin: 0;
   font-family: var(--sans);
