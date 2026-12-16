@@ -324,3 +324,106 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after { animation: none; }
 }
+/* =========================================================
+   CHROME LIQUID THEME
+   Full-site dark chrome background with slow metallic movement.
+   Added as an override so the existing layout and components remain intact.
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --bg: #050607;
+  --surface: rgba(18, 20, 22, .82);
+  --ink: #f1f3f4;
+  --ink-soft: #a0a6aa;
+  --line: rgba(220, 228, 232, .18);
+  --btn: #d9dee1;
+  --btn-ink: #101214;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .45), 0 18px 50px -24px rgba(210, 220, 225, .16);
+}
+
+html, body { background: #050607; }
+body {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% -20%, rgba(160,171,180,.18), transparent 48%), linear-gradient(145deg,#080a0c 0%,#101316 42%,#030405 100%);
+}
+
+/* Moving metallic reflections behind every section */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: -35%;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+}
+body::before {
+  opacity: .78;
+  background:
+    radial-gradient(ellipse 34% 18% at 22% 28%, rgba(245,250,255,.30), transparent 72%),
+    radial-gradient(ellipse 42% 15% at 78% 62%, rgba(180,193,202,.24), transparent 70%),
+    radial-gradient(ellipse 28% 12% at 55% 18%, rgba(255,255,255,.18), transparent 72%),
+    linear-gradient(125deg, transparent 25%, rgba(220,230,236,.12) 39%, transparent 49%, rgba(255,255,255,.08) 58%, transparent 70%);
+  filter: blur(26px) contrast(1.25);
+  animation: chrome-drift 34s ease-in-out infinite alternate;
+}
+body::after {
+  opacity: .58;
+  background:
+    repeating-linear-gradient(112deg, transparent 0 9%, rgba(230,238,244,.045) 10%, rgba(255,255,255,.14) 11%, rgba(100,112,122,.035) 12%, transparent 15% 24%),
+    radial-gradient(ellipse 38% 22% at 35% 72%, rgba(220,230,236,.17), transparent 72%),
+    radial-gradient(ellipse 32% 16% at 82% 20%, rgba(255,255,255,.12), transparent 72%);
+  filter: blur(34px) contrast(1.35);
+  mix-blend-mode: screen;
+  animation: chrome-flow 46s ease-in-out infinite alternate;
+}
+@keyframes chrome-drift {
+  0% { transform: translate3d(-3%,-2%,0) rotate(-5deg) scale(1); }
+  50% { transform: translate3d(2%,2%,0) rotate(2deg) scale(1.08); }
+  100% { transform: translate3d(4%,-1%,0) rotate(7deg) scale(1.03); }
+}
+@keyframes chrome-flow {
+  0% { transform: translate3d(3%,2%,0) rotate(4deg) scale(1.02); }
+  50% { transform: translate3d(-2%,-3%,0) rotate(-3deg) scale(1.1); }
+  100% { transform: translate3d(-4%,2%,0) rotate(-7deg) scale(1.04); }
+}
+
+/* Dark translucent navigation and content surfaces */
+.site-header {
+  background: rgba(7,9,11,.76);
+  border-bottom-color: rgba(220,228,232,.10);
+  backdrop-filter: saturate(1.15) blur(18px);
+  -webkit-backdrop-filter: saturate(1.15) blur(18px);
+}
+.site-header.is-scrolled { background: rgba(7,9,11,.92); border-bottom-color: var(--line); }
+.brand-mark, .nav-toggle, .terminal, .glass, .card, .skill-card, .project-card, .about-card, .contact-form {
+  background: linear-gradient(145deg, rgba(35,39,43,.88), rgba(11,13,15,.88));
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.brand-mark, .nav-link, .brand-text, h1, h2, h3, h4, .hero-title, .hero-role, .typed, .t-out, .facts dd, .about-text p { color: var(--ink); }
+.eyebrow, .section-kicker, .meta, .org, .hero-lead, .section-intro, .contact-lead, .facts dt, .project-media span, .contact-label, .site-footer, .terminal-bar em, .skill-card p, .project-body p:not(.meta), .bullets li { color: var(--ink-soft); }
+.section + .section, .timeline::before, .facts > div, .contact-list li, .site-footer, .terminal-bar { border-color: var(--line); }
+.terminal-body, .field input, .field textarea { color: var(--ink); background: rgba(5,7,9,.72); }
+.field input, .field textarea { border-color: var(--line); }
+.field input::placeholder, .field textarea::placeholder { color: #747d83; }
+.field input:focus, .field textarea:focus { background: rgba(16,19,22,.95); border-color: rgba(235,242,246,.62); box-shadow: 0 0 0 4px rgba(220,230,236,.08); }
+.btn-primary, .nav-cta { color: #101214; background: linear-gradient(135deg,#f0f3f5,#9da7ae); border-color: rgba(240,245,248,.55); }
+.btn-primary:hover, .nav-cta:hover { color: #080a0c; background: linear-gradient(135deg,#fff,#b9c2c8); }
+.btn-ghost { color: var(--ink); border-color: var(--line); background: rgba(12,15,18,.48); }
+.btn-ghost:hover { color: #fff; background: rgba(210,220,226,.12); border-color: rgba(230,238,244,.45); }
+.project-media { background: linear-gradient(135deg,#242a2f,#090b0d 70%); border-bottom-color: var(--line); }
+.tags li, .skill-icon { color: var(--ink); background: rgba(12,15,18,.72); border-color: var(--line); }
+.timeline-dot { background: #0a0c0e; border-color: #dce2e6; }
+.link-btn { border-bottom-color: rgba(230,238,244,.65); }
+.nav-menu { background: rgba(7,9,11,.97); }
+.scroll-hint, .back-top { color: var(--ink-soft); }
+.mouse { border-color: var(--ink-soft); }
+.mouse span { background: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
