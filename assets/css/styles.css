@@ -436,7 +436,9 @@ body::after {
 .tags li, .skill-icon { color: var(--ink); background: rgba(8, 17, 23, .68); border-color: var(--line); }
 .timeline-dot { background: #071017; border-color: #d5e7ee; }
 .link-btn { border-bottom-color: rgba(210,235,245,.68); }
-.nav-menu { background: rgba(5, 10, 14, .96); }
+@media (min-width: 921px) {
+  .nav-menu { background: transparent; }
+}
 .scroll-hint, .back-top { color: var(--ink-soft); }
 .mouse { border-color: var(--ink-soft); }
 .mouse span { background: var(--ink); }
