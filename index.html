@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>
-    window.CHESS_GATE = {
-      title: 'Checkmate to enter',
-      subtitle: 'Solve one random mate-in-one task to unlock my portfolio',
-      remember: 'never',
-      sound: true
-    };
-  </script>
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -75,6 +67,21 @@
   </script>
 </head>
 <body>
+  <!-- D-Doss opening animation -->
+  <div class="intro-screen" id="intro-screen" role="status" aria-label="Welcome to D-Doss portfolio">
+    <div class="intro-noise" aria-hidden="true"></div>
+    <div class="intro-content">
+      <span class="intro-overline">WELCOME TO MY WORLD</span>
+      <div class="intro-wordmark" aria-label="D-Doss">
+        <span class="intro-d">D</span><span class="intro-hyphen">-</span><span class="intro-doss">Doss</span>
+      </div>
+      <span class="intro-underline" aria-hidden="true"></span>
+      <span class="intro-caption">PORTFOLIO <i>·</i> SYSTEMS <i>·</i> NETWORKS</span>
+    </div>
+    <button class="intro-skip" id="intro-skip" type="button">SKIP INTRO <span aria-hidden="true">↗</span></button>
+    <span class="intro-index" aria-hidden="true">D-DOSS / 001</span>
+  </div>
+
   <video class="background-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
     <source src="/assets/video/water-background-loop.mp4" type="video/mp4">
   </video>
