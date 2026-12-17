@@ -446,3 +446,30 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after { animation: none; }
 }
+
+/* Real water footage background. The video asset is stored in /assets/video/. */
+html { background: #05080b; }
+body {
+  background: #05080b;
+  position: relative;
+  isolation: isolate;
+}
+.background-video {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  opacity: .78;
+  filter: brightness(.82) contrast(1.08) saturate(.82);
+}
+body::before, body::after {
+  display: none !important;
+  content: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .background-video { display: none; }
+}
