@@ -13,6 +13,24 @@
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
+  /* ---------- D-Doss opening animation ---------- */
+  var introScreen = $("#intro-screen");
+  var introSkip = $("#intro-skip");
+  if (introScreen) {
+    var introFinished = false;
+    function finishIntro() {
+      if (introFinished) return;
+      introFinished = true;
+      introScreen.classList.add("is-leaving");
+      document.body.classList.remove("intro-active");
+      window.setTimeout(function () {
+        if (introScreen && introScreen.parentNode) introScreen.parentNode.removeChild(introScreen);
+      }, 900);
+    }
+    if (introSkip) introSkip.addEventListener("click", finishIntro);
+    window.setTimeout(finishIntro, prefersReducedMotion ? 900 : 3400);
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
