@@ -290,3 +290,35 @@
     });
   }
 })();
+
+
+/* ---------- iPhone background video playback ---------- */
+(function () {
+  var video = document.querySelector(".background-video");
+  if (!video) return;
+
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "true");
+
+  function startBackgroundVideo() {
+    if (document.visibilityState === "hidden") return;
+    var attempt = video.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch(function () {
+        /* iOS may defer autoplay until the first user interaction. */
+      });
+    }
+  }
+
+  video.addEventListener("loadedmetadata", startBackgroundVideo);
+  video.addEventListener("canplay", startBackgroundVideo);
+  document.addEventListener("visibilitychange", startBackgroundVideo);
+  window.addEventListener("pageshow", startBackgroundVideo);
+  window.addEventListener("touchstart", startBackgroundVideo, { once: true, passive: true });
+  window.addEventListener("pointerdown", startBackgroundVideo, { once: true, passive: true });
+  startBackgroundVideo();
+})();
