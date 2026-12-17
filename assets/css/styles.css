@@ -626,3 +626,45 @@ body::before, body::after {
   .intro-wordmark { opacity: 1; transform: none; animation: none; background-position: 0 50%; }
   .intro-underline { transform: scaleX(1); animation: none; }
 }
+
+
+/* Intro refinement: keep the complete wordmark visible and use a brighter metal finish. */
+.intro-content {
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+.intro-wordmark {
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 .12em;
+  overflow: visible;
+  font-size: clamp(54px, 13vw, 150px);
+  letter-spacing: -.065em;
+  background-image: linear-gradient(108deg,
+    #d9e2e7 0%,
+    #ffffff 22%,
+    #91a5af 39%,
+    #f8fcff 54%,
+    #aabcc5 70%,
+    #ffffff 86%,
+    #cbd8de 100%);
+  background-size: 220% 100%;
+}
+.intro-caption {
+  max-width: calc(100vw - 36px);
+  text-align: center;
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .intro-wordmark {
+    font-size: clamp(48px, 14vw, 76px);
+    letter-spacing: -.07em;
+  }
+  .intro-caption {
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+}
