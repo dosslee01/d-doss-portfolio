@@ -472,8 +472,9 @@ body::before, body::after {
   display: none !important;
   content: none !important;
 }
+/* Keep the ambient water footage playing on devices with Reduce Motion enabled. */
 @media (prefers-reduced-motion: reduce) {
-  .background-video { display: none; }
+  .background-video { display: block; }
 }
 
 
@@ -956,4 +957,25 @@ button, a, input, textarea {
   }
   .nav-menu .nav-link { min-height: 36px; padding-block: 5px; }
   .nav-menu .nav-cta { min-height: 40px; }
+}
+
+
+/* Ensure the animated water footage remains visible and full-screen on phones. */
+@media (max-width: 920px) {
+  .background-video {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+  }
 }
