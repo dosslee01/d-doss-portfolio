@@ -463,8 +463,10 @@ body {
   object-fit: cover;
   object-position: center;
   pointer-events: none;
-  opacity: .78;
-  filter: brightness(.82) contrast(1.08) saturate(.82);
+  opacity: 1;
+  filter: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 body::before, body::after {
   display: none !important;
