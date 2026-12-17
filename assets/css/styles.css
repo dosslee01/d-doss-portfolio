@@ -851,3 +851,60 @@ button, a, input, textarea {
     touch-action: manipulation;
   }
 }
+
+/* Final mobile refinements: safe-area support, stable menu sizing and touch layouts. */
+@supports (height: 100dvh) {
+  .nav-menu { min-height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top)); }
+}
+@media (max-width: 920px) {
+  .site-header {
+    height: calc(var(--nav-h) + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+  }
+  .nav { min-height: var(--nav-h); }
+  .nav-menu {
+    position: fixed;
+    top: calc(var(--nav-h) + env(safe-area-inset-top));
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: clamp(14px, 2.6vh, 24px);
+    padding: clamp(28px, 6vh, 56px) 24px calc(28px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-menu li { flex: 0 0 auto; }
+  .nav-link { padding: 10px 4px; }
+  .nav-menu .nav-cta { margin-top: 6px; }
+}
+@media (max-width: 680px) {
+  html { scroll-padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 12px); }
+  section[id] { scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top) + 12px); }
+  .hero { min-height: 0; min-height: 100svh; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-title { overflow-wrap: normal; word-break: normal; }
+  .terminal { max-width: 100%; }
+  .terminal-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .contact-form, .skill-card, .project-card, .about-card, .timeline .card {
+    min-width: 0;
+    border-radius: 16px;
+  }
+  .field input, .field textarea, .field select { width: 100%; max-width: 100%; }
+  .intro-screen { min-height: 100vh; min-height: 100dvh; }
+}
+@media (max-width: 390px) {
+  .container { width: calc(100% - 32px); }
+  .brand-text { display: inline; font-size: 13px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .nav-toggle { width: 42px; height: 42px; min-width: 42px; }
+  .intro-wordmark { font-size: clamp(38px, 13vw, 52px); }
+  .intro-caption { max-width: calc(100vw - 28px); }
+  .intro-index { left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
