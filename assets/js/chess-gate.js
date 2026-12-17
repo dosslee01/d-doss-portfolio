@@ -3,6 +3,7 @@
   "use strict";
   if (typeof document === "undefined") return;
   var cfg = window.CHESS_GATE || {};
+  var remember = cfg.remember || "never";
   var puzzles = [
     ["k.K.Q.../......../......../......../......../......../......../........","e8a4"],
     ["k.K..Q../......../......../......../......../......../......../........","f8a3"],
