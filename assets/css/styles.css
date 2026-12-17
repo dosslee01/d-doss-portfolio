@@ -582,23 +582,6 @@ body::before, body::after {
   letter-spacing: .24em;
 }
 .intro-caption i { padding: 0 8px; color: #e7f2f6; font-style: normal; }
-.intro-skip {
-  position: absolute;
-  z-index: 2;
-  right: clamp(22px, 5vw, 64px);
-  bottom: clamp(22px, 5vh, 48px);
-  padding: 12px 0 12px 14px;
-  border: 0;
-  border-bottom: 1px solid rgba(220,238,246,.4);
-  color: rgba(230,241,246,.78);
-  background: transparent;
-  font: 10px "JetBrains Mono", monospace;
-  letter-spacing: .18em;
-  cursor: pointer;
-  transition: color .25s, border-color .25s;
-}
-.intro-skip:hover { color: #fff; border-color: #fff; }
-.intro-skip span { margin-left: 10px; }
 .intro-index {
   position: absolute;
   left: clamp(22px, 5vw, 64px);
