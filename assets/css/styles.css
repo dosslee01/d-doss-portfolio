@@ -979,3 +979,57 @@ button, a, input, textarea {
     -webkit-transform: translate3d(0, 0, 0);
   }
 }
+
+
+/* Final iPhone layout fix: place the complete menu above page content. */
+@media (max-width: 920px) {
+  .site-header { z-index: 1000; }
+  .site-header .nav-menu,
+  .site-header .nav-menu.is-open {
+    position: fixed !important;
+    inset: calc(var(--nav-h) + env(safe-area-inset-top)) 0 0 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 18px 24px calc(18px + env(safe-area-inset-bottom)) !important;
+    gap: clamp(5px, 1.2vh, 10px) !important;
+    overflow-y: auto !important;
+    list-style: none !important;
+    background: rgba(3, 8, 12, .985) !important;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1001;
+    transform: none !important;
+  }
+  .site-header .nav-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .site-header .nav-menu li {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+  .site-header .nav-menu .nav-link {
+    width: min(100%, 360px) !important;
+    min-height: 38px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    color: #f3f7f9 !important;
+    font-size: 13px !important;
+    text-align: center !important;
+  }
+  .site-header .nav-menu .nav-cta {
+    min-height: 42px !important;
+    color: #101820 !important;
+    background: #f3f7f9 !important;
+  }
+}
