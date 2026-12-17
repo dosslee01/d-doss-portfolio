@@ -8,7 +8,7 @@
     ["k7/8/2K5/8/8/1Q6/8/8 w - - 0 1", "b3b7"],
     ["k7/8/2K5/8/1Q6/8/8/8 w - - 0 1", "b4b7"],
     ["k7/8/2K5/1Q6/8/8/8/8 w - - 0 1", "b5b7"],
-    ["7k/8/5K2/8/8/8/8/6Q1 w - - 0 1", "g1g7"],
+    ["7k/8/5K2/8/6Q1/8/8/8 w - - 0 1", "g5g7"],
     ["7k/8/5K2/8/8/8/6Q1/8 w - - 0 1", "g2g7"],
     ["7k/8/5K2/8/8/6Q1/8/8 w - - 0 1", "g3g7"],
     ["7k/8/5K2/8/6Q1/8/8/8 w - - 0 1", "g4g7"],
@@ -109,7 +109,7 @@
         var name = squareName(r, c), piece = board[r][c], btn = document.createElement("button");
         btn.type = "button";
         btn.className = "ce-square " + ((r + c) % 2 ? "ce-dark" : "ce-light");
-        btn.dataset.square = name;
+        btn.dataset.square = name;\n        btn.draggable = !!piece && piece.color === "w";
         btn.setAttribute("aria-label", name + (piece ? " " + (piece.color === "w" ? "white " : "black ") + piece.type : " empty"));
         if (selected === name) btn.classList.add("ce-selected");
         if (selectedMoves.some(function (m) { return m.to === name; })) btn.classList.add(piece ? "ce-capture" : "ce-legal");
