@@ -78,7 +78,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { setMenu(false); toggle.focus(); }
     });
-    window.matchMedia("(min-width: 821px)").addEventListener("change", function (e) {
+    window.matchMedia("(min-width: 921px)").addEventListener("change", function (e) {
       if (e.matches) setMenu(false);
     });
   }
