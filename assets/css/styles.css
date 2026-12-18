@@ -1033,3 +1033,39 @@ button, a, input, textarea {
     background: #f3f7f9 !important;
   }
 }
+
+/* Premium translucent glass navigation bar. */
+.site-header,
+.site-header.is-scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(230, 243, 250, .13),
+    rgba(120, 151, 169, .055) 48%,
+    rgba(8, 16, 22, .24)
+  ) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  border-bottom: 1px solid rgba(225, 242, 250, .20);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .13);
+}
+.site-header .brand-mark,
+.site-header .nav-toggle {
+  background: rgba(220, 239, 248, .10);
+  border: 1px solid rgba(230, 246, 255, .22);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+.site-header .nav-toggle span { background: #f3f7f9; }
+@media (max-width: 920px) {
+  .site-header,
+  .site-header.is-scrolled {
+    background: rgba(7, 15, 21, .48) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    backdrop-filter: blur(26px) saturate(175%);
+  }
+}
