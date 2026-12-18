@@ -1069,3 +1069,41 @@ button, a, input, textarea {
     backdrop-filter: blur(26px) saturate(175%);
   }
 }
+
+
+/* D-Doss intro: hold the name, then zoom through it to reveal the site. */
+.intro-screen {
+  transition: opacity 1s cubic-bezier(.76, 0, .24, 1), visibility 1s;
+}
+.intro-screen .intro-wordmark {
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+.intro-screen.is-leaving .intro-wordmark {
+  animation: d-doss-zoom-through 1.05s cubic-bezier(.65, 0, .25, 1) forwards;
+}
+.intro-screen.is-leaving .intro-underline,
+.intro-screen.is-leaving .intro-caption,
+.intro-screen.is-leaving .intro-index,
+.intro-screen.is-leaving::before,
+.intro-screen.is-leaving::after,
+.intro-screen.is-leaving .intro-noise {
+  opacity: 0;
+  transition: opacity .32s ease-out;
+}
+@keyframes d-doss-zoom-through {
+  0% { transform: scale(1); opacity: 1; filter: drop-shadow(0 10px 35px rgba(185,220,235,.15)); }
+  55% { opacity: 1; }
+  100% { transform: scale(8); opacity: 0; filter: drop-shadow(0 0 90px rgba(220,245,255,.65)); }
+}
+@media (max-width: 520px) {
+  @keyframes d-doss-zoom-through {
+    0% { transform: scale(1); opacity: 1; }
+    55% { opacity: 1; }
+    100% { transform: scale(6.5); opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen.is-leaving .intro-wordmark { animation: none; opacity: 0; }
+  .intro-screen, .intro-screen.is-leaving .intro-wordmark { transition: none; }
+}
