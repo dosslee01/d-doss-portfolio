@@ -28,7 +28,7 @@
       }, 900);
     }
     if (introSkip) introSkip.addEventListener("click", finishIntro);
-    window.setTimeout(finishIntro, prefersReducedMotion ? 900 : 3400);
+    window.setTimeout(finishIntro, prefersReducedMotion ? 900 : 2850);
   }
 
   /* ---------- Footer year ---------- */
