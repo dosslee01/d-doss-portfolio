@@ -1273,3 +1273,47 @@ main > section.section:not(.hero) .section-head {
     margin-bottom: 26px;
   }
 }
+
+
+/* About layout refinement to match the larger reference composition. */
+.about-grid {
+  align-items: center;
+  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+  gap: clamp(44px, 7vw, 104px);
+}
+.about-text p {
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.8;
+}
+.about-card {
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+  padding: clamp(30px, 3vw, 42px);
+}
+.about-card h3 {
+  font-size: clamp(28px, 2.6vw, 36px);
+  margin-bottom: 24px;
+}
+.facts > div {
+  padding: 19px 0;
+}
+.facts dt { font-size: 11px; }
+.facts dd { font-size: 16px; line-height: 1.65; }
+
+@media (max-width: 920px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 30px;
+  }
+  .about-card {
+    max-width: none;
+    justify-self: stretch;
+  }
+}
+@media (max-width: 680px) {
+  .about-text p { font-size: 16px; }
+  .about-card { padding: 24px; }
+  .facts > div { padding: 15px 0; }
+}
