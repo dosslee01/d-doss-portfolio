@@ -172,7 +172,7 @@ h3 { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); line-height
 .glass:hover, .skill-card:hover, .project-card:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px rgba(23, 26, 24, .32); border-color: #c4cac6; }
 
 /* ---------- About ---------- */
-.about-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
 .about-text p { font-size: 18px; color: var(--ink); line-height: 1.8; }
 .about-text p + p { margin-top: 22px; }
 .about-text .placeholder { color: var(--ink-soft); }
@@ -271,6 +271,7 @@ h3 { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); line-height
 }
 @media (max-width: 920px) {
   :root { --nav-h: 68px; }
+  .about-grid { align-items: stretch; }
   .hero { padding-bottom: 120px; }
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .hero-content { order: -1; }
