@@ -1237,3 +1237,38 @@ main > section.section:not(.hero) > .container::before {
     backdrop-filter: blur(16px) saturate(125%);
   }
 }
+
+
+/* Tighten vertical rhythm between the full-width glass section panels. */
+main > section.section:not(.hero) {
+  padding-block: clamp(42px, 5vw, 68px);
+}
+
+main > section.section:not(.hero) > .container {
+  padding-block: clamp(28px, 3.5vw, 44px);
+}
+
+main > section.section:not(.hero) .section-head {
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+@media (max-width: 920px) {
+  main > section.section:not(.hero) {
+    padding-block: 38px;
+  }
+  main > section.section:not(.hero) > .container {
+    padding-block: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  main > section.section:not(.hero) {
+    padding-block: 28px;
+  }
+  main > section.section:not(.hero) > .container {
+    padding-block: 22px;
+  }
+  main > section.section:not(.hero) .section-head {
+    margin-bottom: 26px;
+  }
+}
