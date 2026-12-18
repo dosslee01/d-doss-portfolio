@@ -1107,3 +1107,36 @@ button, a, input, textarea {
   .intro-screen.is-leaving .intro-wordmark { animation: none; opacity: 0; }
   .intro-screen, .intro-screen.is-leaving .intro-wordmark { transition: none; }
 }
+
+
+/* Improve intro text contrast against the animated dark backdrop. */
+.intro-screen {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(42, 66, 80, .16), transparent 44%),
+    linear-gradient(145deg, #010305 0%, #080e13 52%, #010203 100%);
+}
+.intro-wordmark {
+  background-image: linear-gradient(105deg,
+    #ffffff 0%,
+    #f8fdff 24%,
+    #dceaf0 42%,
+    #ffffff 58%,
+    #e8f2f6 76%,
+    #ffffff 100%) !important;
+  background-size: 180% 100%;
+  filter:
+    drop-shadow(0 2px 2px rgba(255,255,255,.28))
+    drop-shadow(0 8px 30px rgba(210,238,250,.32));
+  -webkit-text-stroke: .5px rgba(255,255,255,.22);
+}
+.intro-caption,
+.intro-index {
+  color: rgba(248, 252, 255, .92) !important;
+  text-shadow: 0 1px 8px rgba(0,0,0,.95), 0 0 16px rgba(205,230,242,.18);
+}
+.intro-caption i { color: #ffffff !important; }
+.intro-underline {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,1), transparent);
+  box-shadow: 0 0 14px rgba(225,245,255,.5);
+}
