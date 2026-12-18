@@ -31,6 +31,24 @@
     window.setTimeout(finishIntro, prefersReducedMotion ? 900 : 2850);
   }
 
+  /* ---------- Back to top ---------- */
+  var backTop = $(".back-top");
+  if (backTop) {
+    backTop.addEventListener("click", function (event) {
+      event.preventDefault();
+      try {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      } catch (error) {
+        root.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
+    });
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
