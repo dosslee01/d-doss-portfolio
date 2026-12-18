@@ -25,7 +25,8 @@
       document.body.classList.remove("intro-active");
       window.setTimeout(function () {
         if (introScreen && introScreen.parentNode) introScreen.parentNode.removeChild(introScreen);
-      }, 1100);    }
+      }, 1100);
+    }
     if (introSkip) introSkip.addEventListener("click", finishIntro);
     window.setTimeout(finishIntro, prefersReducedMotion ? 900 : 2850);
   }
