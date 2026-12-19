@@ -133,18 +133,24 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal" aria-hidden="true">
+        <div class="hero-visual reveal">
 
-          <div class="terminal">
+          <div class="terminal" id="portfolio-terminal">
             <div class="terminal-bar"><span></span><span></span><span></span><em>whoami</em></div>
-            <pre class="terminal-body"><code><span class="t-prompt">$</span> whoami
-<span class="t-out">dossaphorn.lee</span>
-<span class="t-prompt">$</span> cat degree.txt
-<span class="t-out">BCS (Hons) Computer Systems &amp; Networking</span>
-<span class="t-out">Universiti Malaysia Pahang Al-Sultan Abdullah</span>
-<span class="t-prompt">$</span> ls ./skills
-<span class="t-out">sql/  java/  networking/  linux/  windows-server/</span>
-<span class="t-prompt">$</span> <span class="t-cursor"></span></code></pre>
+            <div class="terminal-body" id="terminal-output" aria-live="polite">
+              <div><span class="t-prompt">$</span> whoami</div>
+              <div class="t-out">dossaphorn.lee</div>
+              <div><span class="t-prompt">$</span> cat degree.txt</div>
+              <div class="t-out">BCS (Hons) Computer Systems &amp; Networking</div>
+              <div class="t-out">Universiti Malaysia Pahang Al-Sultan Abdullah</div>
+              <div><span class="t-prompt">$</span> ls ./skills</div>
+              <div class="t-out">sql/ &nbsp; java/ &nbsp; networking/ &nbsp; linux/ &nbsp; windows-server/</div>
+            </div>
+            <form class="terminal-command" id="terminal-form" autocomplete="off">
+              <label class="t-prompt" for="terminal-input">$</label>
+              <input id="terminal-input" name="command" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Enter a terminal command" />
+              <span class="t-cursor" aria-hidden="true"></span>
+            </form>
           </div>
         </div>
       </div>
