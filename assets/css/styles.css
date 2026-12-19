@@ -1406,3 +1406,31 @@ html.lenis.lenis-smooth [data-lenis-prevent] {
 html.lenis.lenis-stopped {
   overflow: hidden;
 }
+
+
+/* Interactive portfolio terminal */
+.terminal-body { padding-bottom: 4px; overflow-wrap: anywhere; }
+.terminal-command {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 22px 22px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.terminal-command input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  caret-color: var(--ink);
+}
+.terminal-command input:focus-visible { outline: none; }
+.terminal-command .t-cursor { flex: 0 0 8px; }
+.terminal-output-line { min-height: 1.85em; }
+.terminal-command:focus-within .t-cursor { opacity: 0; }
