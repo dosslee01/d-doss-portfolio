@@ -1,29 +1,38 @@
-/* Opt-in logo preview. The regular welcome screen stays unchanged. */
-#logo-test:target + .intro-screen {
-  background: #030405;
-  transition: opacity .45s ease, visibility .45s;
+/* Test only the motion of the existing D-Doss wordmark. */
+@media (prefers-reduced-motion: no-preference) {
+  #logo-test:target + .intro-screen {
+    transition: opacity .55s ease, visibility .55s;
+  }
+  #logo-test:target + .intro-screen .intro-wordmark {
+    width: max-content;
+    background-position: 0% 50%;
+    animation: signatureReveal 1.85s cubic-bezier(.65,0,.25,1) both;
+  }
+  #logo-test:target + .intro-screen.is-leaving .intro-wordmark {
+    animation: signatureFade .5s ease-in both;
+  }
+  @keyframes signatureReveal {
+    0% {
+      opacity: 0;
+      filter: none;
+      transform: translateX(calc(50% - .47em));
+      clip-path: inset(95% calc(100% - .86em) -1em -1em);
+      background-position: 100% 50%;
+    }
+    32%, 42% {
+      opacity: 1;
+      filter: none;
+      transform: translateX(calc(50% - .47em));
+      clip-path: inset(-1em calc(100% - .86em) -1em -1em);
+      background-position: 80% 50%;
+    }
+    100% {
+      transform: translateX(0);
+      clip-path: inset(-1em);
+      background-position: 0% 50%;
+    }
+  }
+  @keyframes signatureFade {
+    to { opacity: 0; transform: scale(1.06); }
+  }
 }
-#logo-test:target + .intro-screen::before,
-#logo-test:target + .intro-screen::after,
-#logo-test:target + .intro-screen > :not(.mark-trial) { display:none }
-#logo-test:target + .intro-screen .mark-trial {
-  display:block;
-  width:min(52vw,260px,60vh);
-}
-.mark-trial svg { width:100%; overflow:visible }
-@media (prefers-reduced-motion:no-preference) {
-  .mark-lead { animation:markSlide .84s .76s cubic-bezier(.76,0,.19,1) both }
-  .mark-lead path { stroke-dasharray:210; animation:markInk .91s cubic-bezier(.45,0,.18,1) both }
-  .mark-dash { stroke-dasharray:18; animation:markHyphen .34s 1.16s ease both }
-  .mark-rest > * { animation:markRise .61s cubic-bezier(.18,.76,.22,1) both }
-  .mark-rest > :first-child { animation-delay:1.26s }
-  .mark-rest > :nth-child(2) { animation-delay:1.34s }
-  .mark-rest > :nth-child(3) { animation-delay:1.42s }
-  .mark-rest > :nth-child(4) { animation-delay:1.5s }
-  .is-leaving .mark-trial { animation:markAway .41s ease-in forwards }
-}
-@keyframes markInk { from { stroke-dashoffset:210; opacity:0 } 15% { opacity:1 } to { stroke-dashoffset:0 } }
-@keyframes markSlide { from { transform:translateX(119px) } to { transform:translateX(0) } }
-@keyframes markHyphen { from { stroke-dashoffset:18; opacity:0 } to { stroke-dashoffset:0; opacity:1 } }
-@keyframes markRise { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:translateY(0) } }
-@keyframes markAway { to { transform:scale(1.08); opacity:0 } }
