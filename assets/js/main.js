@@ -398,6 +398,28 @@
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "true");
 
+  // Keep native playback controls out of view until the ocean is moving.
+  function updatePlayback() {
+    video.classList.toggle("is-playing", !video.paused && !video.ended &&
+      !video.error && video.readyState >= 2 && document.visibilityState !== "hidden");
+  }
+  video.addEventListener("playing", updatePlayback);
+  video.addEventListener("pause", updatePlayback);
+  video.addEventListener("emptied", updatePlayback);
+  video.addEventListener("error", updatePlayback);
+  document.addEventListener("visibilitychange", updatePlayback);
+  updatePlayback();
+
+  function tryPlay() {
+    if (document.visibilityState === "hidden" || !video.isConnected) return;
+    if (video.paused || video.ended) {
+      var attempt = video.play();
+      if (attempt && typeof attempt.catch === "function") {
+        attempt.catch(updatePlayback);
+      }
+    }
+  }
+
   var resumeAttempts = [0, 300, 1000];
 
   function startBackgroundVideo() {
@@ -409,17 +431,7 @@
     }
 
     resumeAttempts.forEach(function (delay) {
-      window.setTimeout(function () {
-        if (document.visibilityState === "hidden" || !video.isConnected) return;
-        if (video.paused || video.ended) {
-          var attempt = video.play();
-          if (attempt && typeof attempt.catch === "function") {
-            attempt.catch(function () {
-              // Autoplay restrictions can still require a user gesture on some devices.
-            });
-          }
-        }
-      }, delay);
+      window.setTimeout(tryPlay, delay);
     });
   }
 
@@ -436,7 +448,9 @@
   window.addEventListener("pageshow", startBackgroundVideo);
   window.addEventListener("focus", startBackgroundVideo);
   window.addEventListener("online", startBackgroundVideo);
-  window.addEventListener("touchstart", startBackgroundVideo, { once: true, passive: true });
-  window.addEventListener("pointerdown", startBackgroundVideo, { once: true, passive: true });
+  // Call play synchronously during a gesture if autoplay was refused.
+  ["touchend", "click", "keydown"].forEach(function (event) {
+    window.addEventListener(event, tryPlay, { passive: true });
+  });
   startBackgroundVideo();
 })();

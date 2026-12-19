@@ -1577,3 +1577,20 @@ html.lenis.lenis-stopped {
 }
 
 label.t-prompt { cursor: text; }
+
+/* Show the first ocean frame while playback is pending or blocked. */
+.ocean-still {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  object-fit: cover;
+  pointer-events: none;
+}
+.background-video:not(.is-playing) { opacity: 0; }
+.background-video::-webkit-media-controls-start-playback-button,
+.background-video::-webkit-media-controls-play-button {
+  display: none !important;
+}
