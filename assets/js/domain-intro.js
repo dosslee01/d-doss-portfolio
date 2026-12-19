@@ -1,0 +1,86 @@
+/* Default domain intro. Preserve direct access to earlier designs. */
+(function () {
+  if (["#original-zoom", "#dots-test", "#logo-test"].includes(location.hash) || !Element.prototype.animate) return;
+  const screen = document.getElementById("intro-screen");
+  if (!screen) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const extensions = ["dev","org","com","net","com.my","io","co","tech","xyz","net.my","app","me","cloud","ai","org.my","site","asia","dev","com","com.my","my","io","net","app"];
+  const last = extensions.indexOf("my");
+  const node = (parent, text, styles) => {
+    const span = document.createElement("span");
+    span.textContent = text;
+    Object.assign(span.style, styles);
+    parent.append(span);
+    return span;
+  };
+  const stage = document.createElement("div");
+  stage.setAttribute("aria-hidden","true");
+  Object.assign(stage.style, {
+    position:"absolute", inset:"0", display:"grid", placeItems:"center", zIndex:"2",
+    fontFamily:"Inter, sans-serif", fontWeight:"800", fontSize:"min(11.2vw, 12vh, 106px)",
+    lineHeight:"1.24", letterSpacing:"-.065em", color:"#f5faff"
+  });
+  const logo = node(stage,"",{display:"flex",alignItems:"center",whiteSpace:"nowrap"});
+  node(logo,"D-Doss",{textShadow:"0 0 .32em #bce5ff38"});
+  const slot = node(logo,"",{position:"relative",width:"3.95em",height:"1.24em"});
+  const rows = extensions.map(ext => node(slot,"."+ext,{
+    position:"absolute",top:"0",left:"0",color:ext==="my"?"#a9e2ff":"#f5faff",
+    transformOrigin:"left center", opacity:"0"
+  }));
+  // Run the domain timer independently of the shorter standard intro.
+  screen.id = "domain-preview";
+  screen.setAttribute("aria-label","D-Doss.my");
+  screen.replaceChildren(stage);
+  const finish = () => screen.remove();
+  setTimeout(finish, reduced ? 1050 : 6400);
+  function center() {
+    logo.style.transform = "translateX(" + (slot.offsetWidth - rows[last].offsetWidth)/2 + "px)";
+  }
+  if (reduced) {
+    rows[last].style.opacity = "1";
+    center();
+    return;
+  }
+  const start = performance.now();
+  const ease = t => t*t*(3-2*t);
+  const bound = t => Math.max(0,Math.min(1,t));
+  // Travel quickly through the middle, easing down over the last few names.
+  const stops = [[0,2],[380,2],[880,4],[2390,16],[2930,18],[3450,19],[4030,20]];
+  function position(ms) {
+    if (ms >= 4030) return last;
+    let j = 1;
+    while (ms > stops[j][0]) j++;
+    const [a,x] = stops[j-1], [b,y] = stops[j];
+    const t = bound((ms-a)/(b-a));
+    const speed = [0,0,.007,.006,.0024,.002,0];
+    return x+(y-x)*ease(t)+(b-a)*t*(1-t)*((1-t)*speed[j-1]-t*speed[j]);
+  }
+  function frame(now) {
+    if (!screen.isConnected) return;
+    const ms = Math.max(0,now-start);
+    const index = position(ms);
+    const settle = ease(bound((ms-4010)/470));
+    const shift = (slot.offsetWidth-rows[last].offsetWidth)*.5*settle;
+    logo.style.transform = "translateX("+shift+"px)";
+    rows.forEach((row,i)=>{
+      const d = i-index, dist = Math.abs(d);
+      if (dist>2.8) { row.style.opacity="0"; return; }
+      const focus = 1-ease(bound(dist));
+      const strength = .38*Math.pow(1-dist/2.8,1.2)+.62*focus;
+      row.style.opacity = i===last ? strength : strength*(1-settle);
+      row.style.transform = "translateY("+(d*100)+"%) scale("+(.81+.19*focus)+")";
+    });
+    if (ms<4480) return requestAnimationFrame(frame);
+    setTimeout(zoom,360);
+  }
+  function zoom() {
+    center();
+    screen.classList.add("is-leaving");
+    stage.animate([{transform:"scale(1)"},{transform:"scale(7)"}],
+      {duration:1030,easing:"cubic-bezier(.65,0,.25,1)",fill:"forwards"});
+    setTimeout(finish,1080);
+  }
+  stage.animate([{opacity:0,transform:"scale(.94)"},{opacity:1,transform:"scale(1)"}],
+    {duration:370,easing:"ease-out"});
+  requestAnimationFrame(frame);
+})();
