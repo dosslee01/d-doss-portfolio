@@ -68,16 +68,82 @@
   </script>
 </head>
 <body>
-  <!-- D-Doss opening animation -->
-  <div class="intro-screen" id="intro-screen" role="status" aria-label="Welcome to D-Doss portfolio">
-    <div class="intro-noise" aria-hidden="true"></div>
-    <div class="intro-content">
-      <div class="intro-wordmark" aria-label="D-Doss">
-        <span class="intro-d">D</span><span class="intro-hyphen">-</span><span class="intro-doss">Doss</span>
-      </div>
-      <span class="intro-underline" aria-hidden="true"></span>
-      <span class="intro-caption">COMPUTER SYSTEMS <i>·</i> NETWORKING <i>·</i> TECHNOLOGY</span>
-    </div><span class="intro-index" aria-hidden="true">D-DOSS.MY</span>
+  <!-- Pixel computer startup -->
+  <style>
+    .pixel-boot {
+      position:fixed; inset:0; z-index:100000; display:grid; place-items:center;
+      background:radial-gradient(ellipse at 50% 48%,#163341,#08141e 52%,#040911);
+      animation:boot-out .35s ease 2.55s forwards;
+    }
+    .pixel-boot svg { width:min(96vw,94dvh,540px); height:auto; }
+    .pixel-boot .caret { animation:boot-type 1530ms steps(9) 310ms forwards,boot-hide 1ms 2200ms forwards; }
+    .pixel-boot .return-key { animation:boot-press .28s steps(2) 2170ms; }
+    .pixel-boot .accepted { opacity:0; animation:boot-show 1ms 2220ms forwards; }
+    .pixel-boot .spark { animation:boot-twinkle .8s steps(3) infinite alternate; }
+    @keyframes boot-type { to { transform:translateX(63px); } }
+    @keyframes boot-press { 50% { transform:translateY(2px); fill:white; } }
+    @keyframes boot-show { to { opacity:1; } }
+    @keyframes boot-hide { to { opacity:0; } }
+    @keyframes boot-twinkle { to { opacity:.25; } }
+    @keyframes boot-out { to { opacity:0; visibility:hidden; } }
+    @media (prefers-reduced-motion:reduce) { .pixel-boot { display:none; } }
+  </style>
+  <div id="intro-screen" class="pixel-boot" role="status" aria-label="Opening d-doss.my">
+    <svg viewBox="0 0 140 136" shape-rendering="crispEdges" aria-hidden="true">
+      <defs>
+        <pattern id="scan" width="1" height="2" patternUnits="userSpaceOnUse"><path fill="#65ffec" opacity=".07" d="M0 0h1v1H0z"/></pattern>
+        <pattern id="keys" width="6" height="5" patternUnits="userSpaceOnUse"><path fill="#8296ac" d="M0 0h5v4H0z"/><path fill="#e1edf3" d="M0 0h5v3H0z"/></pattern>
+        <path id="star" d="M0 -4h1v3h1v1h3v1H2v1H1v3H0V2h-1V1h-3V0h3v-1h1z"/>
+      </defs>
+      <g fill="#89f9ec" class="spark"><use href="#star" x="13" y="34"/><use href="#star" x="126" y="83"/><use href="#star" x="109" y="7"/></g>
+      <path fill="#8aafc8" d="M8 73h2v2H8zM127 27h2v2h-2zM11 96h2v2h-2zM52 6h2v2h-2zM132 55h1v1h-1z"/>
+      <path fill="#020811" d="M10 118h120v6H10zM21 124h98v3H21z"/>
+      <!-- CRT case, recessed glass and drive -->
+      <path fill="#060c19" d="M23 13h94v3h4v76h-5v5H24v-5h-5V16h4z"/>
+      <path fill="#73879e" d="M24 15h92v3h3v72h-5v4H26v-4h-5V18h3z"/>
+      <path fill="#c1cfdb" d="M24 15h91v3h2v69h-3v3H23v-3h-2V18h3z"/>
+      <path fill="#f4fcff" d="M24 15h91v2H24zM21 18h2v68h-2z"/>
+      <path fill="#60758c" d="M28 21h84v3h2v47h-3v3H28v-3h-2V24h2z"/>
+      <path fill="#eaf5f9" d="M28 71h83v3H28zM111 24h3v47h-3z"/>
+      <path fill="#071920" d="M32 24h76v3h3v41h-3v3H32v-3h-3V27h3z"/>
+      <path fill="url(#scan)" d="M30 27h80v41H30z"/>
+      <path fill="#23414d" d="M33 27h21v1H34v2h-2v7h-1v-8h2z"/>
+      <g fill="#92ffde" class="glyphs">
+          <path d="M40 43h1v1h-1zM40 44h1v1h-1zM37 45h4v1h-4zM36 46h1v1h-1zM40 46h1v1h-1zM36 47h1v1h-1zM40 47h1v1h-1zM36 48h1v1h-1zM40 48h1v1h-1zM37 49h4v1h-4z"/>
+          <path d="M43 46h5v1h-5z"/>
+          <path d="M54 43h1v1h-1zM54 44h1v1h-1zM51 45h4v1h-4zM50 46h1v1h-1zM54 46h1v1h-1zM50 47h1v1h-1zM54 47h1v1h-1zM50 48h1v1h-1zM54 48h1v1h-1zM51 49h4v1h-4z"/>
+          <path d="M58 45h3v1h-3zM57 46h1v1h-1zM61 46h1v1h-1zM57 47h1v1h-1zM61 47h1v1h-1zM57 48h1v1h-1zM61 48h1v1h-1zM58 49h3v1h-3z"/>
+          <path d="M65 45h4v1h-4zM64 46h1v1h-1zM65 47h3v1h-3zM68 48h1v1h-1zM64 49h4v1h-4z"/>
+          <path d="M72 45h4v1h-4zM71 46h1v1h-1zM72 47h3v1h-3zM75 48h1v1h-1zM71 49h4v1h-4z"/>
+          <path d="M80 48h2v1h-2zM80 49h2v1h-2z"/>
+          <path d="M85 45h2v1h-2zM88 45h1v1h-1zM85 46h1v1h-1zM87 46h1v1h-1zM89 46h1v1h-1zM85 47h1v1h-1zM87 47h1v1h-1zM89 47h1v1h-1zM85 48h1v1h-1zM87 48h1v1h-1zM89 48h1v1h-1zM85 49h1v1h-1zM87 49h1v1h-1zM89 49h1v1h-1z"/>
+          <path d="M92 45h1v1h-1zM96 45h1v1h-1zM92 46h1v1h-1zM96 46h1v1h-1zM92 47h1v1h-1zM96 47h1v1h-1zM93 48h4v1h-4zM96 49h1v1h-1zM93 50h3v1h-3z"/>
+      </g>
+      <clipPath id="terminal-line"><rect x="36" y="42" width="70" height="10"/></clipPath>
+      <g clip-path="url(#terminal-line)">
+        <g class="caret">
+          <rect x="36" y="42" width="64" height="10" fill="#071920"/>
+          <rect x="36" y="42" width="64" height="10" fill="url(#scan)"/>
+          <path fill="#92ffde" d="M36 50h5v1h-5z"/>
+        </g>
+      </g>
+      <path class="accepted" fill="#92ffde" d="M99 46h2v2h1v-2h2v-2h2v2h-2v2h-1v2h-3v-2h-1z"/>
+      <path fill="#43566c" d="M28 79h9v6h-9zM78 79h32v4H78zM104 85h6v2h-6z"/>
+      <path fill="#66ffd1" d="M30 81h5v2h-5z"/>
+      <path fill="#25374c" d="M80 80h28v2H80zM41 80h2v4h-2zM45 80h2v4h-2zM49 80h2v4h-2z"/>
+      <path fill="#637992" d="M41 96h58v4H41zM35 100h70v3H35z"/>
+      <!-- Keyboard -->
+      <path fill="#060c19" d="M17 102h106v6h3v14H14v-14h3z"/>
+      <path fill="#8295ae" d="M19 104h102v5h3v11H16v-11h3z"/>
+      <path fill="#c0cfdb" d="M19 104h102v5h3v8H16v-8h3z"/>
+      <path fill="#283c54" d="M22 105h96v10H22z"/>
+      <path fill="url(#keys)" d="M24 105h78v10H24zM102 105h15v5h-15z"/>
+      <path fill="#eafaff" d="M48 110h36v3H48z"/>
+      <g class="return-key" fill="#66e6d2">
+        <path d="M102 109h15v6h-15z"/>
+        <path fill="#183946" d="M113 110h1v3h-7v1l-2-2 2-2v2h6z"/>
+      </g>
+    </svg>
   </div>
 
   <video class="background-video" autoplay muted loop playsinline webkit-playsinline="true" preload="auto" disablepictureinpicture aria-hidden="true">
