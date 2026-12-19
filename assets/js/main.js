@@ -10,6 +10,29 @@
   root.classList.add("js");
 
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Butter-smooth page scrolling ---------- */
+  if (!prefersReducedMotion && typeof window.Lenis === "function") {
+    try {
+      var lenis = new window.Lenis({
+        duration: 1.2,
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.05,
+        anchors: true
+      });
+      window.__dDossLenis = lenis;
+      function raf(time) {
+        lenis.raf(time);
+        window.requestAnimationFrame(raf);
+      }
+      window.requestAnimationFrame(raf);
+    } catch (error) {
+      /* Keep native scrolling if the enhancement cannot initialise. */
+    }
+  }
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
