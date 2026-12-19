@@ -1331,3 +1331,28 @@ main > section.section:not(.hero) .section-head {
     transform: none;
   }
 }
+
+
+/* Contact form: keep text entry and the caret responsive on focus. */
+#contact .field input,
+#contact .field textarea {
+  position: relative;
+  z-index: 1;
+  caret-color: #f3f8fb;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  transform: none;
+  filter: none;
+}
+#contact .field input:focus,
+#contact .field textarea:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  caret-color: #ffffff;
+  transition: border-color .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+#contact .field input::selection,
+#contact .field textarea::selection {
+  background: rgba(150, 205, 225, .35);
+}
