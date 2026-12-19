@@ -1356,3 +1356,37 @@ main > section.section:not(.hero) .section-head {
 #contact .field textarea::selection {
   background: rgba(150, 205, 225, .35);
 }
+
+
+/* Contact form fix: make typed text and the insertion caret visible on the dark glass form. */
+#contact .contact-form .field input,
+#contact .contact-form .field textarea {
+  color: #f3f8fb !important;
+  -webkit-text-fill-color: #f3f8fb;
+  caret-color: #ffffff !important;
+  background-color: rgba(4, 10, 15, .82) !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#contact .contact-form .field input::placeholder,
+#contact .contact-form .field textarea::placeholder {
+  color: rgba(220, 233, 240, .62) !important;
+  -webkit-text-fill-color: rgba(220, 233, 240, .62);
+  opacity: 1;
+}
+#contact .contact-form .field input:focus,
+#contact .contact-form .field textarea:focus {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff !important;
+  background-color: rgba(8, 18, 25, .96) !important;
+  border-color: rgba(214, 237, 247, .72);
+  box-shadow: 0 0 0 3px rgba(157, 207, 226, .12);
+}
+#contact .contact-form .field input::selection,
+#contact .contact-form .field textarea::selection {
+  color: #ffffff;
+  background: rgba(92, 151, 178, .55);
+}
