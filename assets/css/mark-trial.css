@@ -1,15 +1,11 @@
 /* Test only the motion of the existing D-Doss wordmark. */
 @media (prefers-reduced-motion: no-preference) {
-  #logo-test:target + .intro-screen {
-    transition: opacity .55s ease, visibility .55s;
-  }
   #logo-test:target + .intro-screen .intro-wordmark {
     width: max-content;
     background-position: 0% 50%;
-    animation: signatureReveal 1.85s cubic-bezier(.65,0,.25,1) both;
   }
-  #logo-test:target + .intro-screen.is-leaving .intro-wordmark {
-    animation: signatureFade .5s ease-in both;
+  #logo-test:target + .intro-screen:not(.is-leaving) .intro-wordmark {
+    animation: signatureReveal 1.85s cubic-bezier(.65,0,.25,1) both;
   }
   @keyframes signatureReveal {
     0% {
@@ -31,8 +27,5 @@
       clip-path: inset(-1em);
       background-position: 0% 50%;
     }
-  }
-  @keyframes signatureFade {
-    to { opacity: 0; transform: scale(1.06); }
   }
 }
