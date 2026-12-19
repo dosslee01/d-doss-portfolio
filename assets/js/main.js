@@ -107,6 +107,7 @@
     toggle.setAttribute("aria-expanded", String(open));
     menu.classList.toggle("is-open", open);
     document.body.style.overflow = open ? "hidden" : "";
+    document.body.classList.toggle("mobile-menu-open", open);
   }
 
   if (toggle && menu) {
