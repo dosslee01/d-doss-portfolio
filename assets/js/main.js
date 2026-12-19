@@ -116,6 +116,11 @@
     menu.addEventListener("click", function (e) {
       if (e.target.closest("a")) setMenu(false);
     });
+    document.addEventListener("click", function (e) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (menu.contains(e.target) || toggle.contains(e.target)) return;
+      setMenu(false);
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { setMenu(false); toggle.focus(); }
     });
