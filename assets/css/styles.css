@@ -1410,22 +1410,44 @@ html.lenis.lenis-stopped {
 
 
 
-/* Mobile navigation drawer: stable fixed glass panel and independent backdrop. */
+/* Mobile navigation repair: prevent the header's backdrop-filter from containing fixed descendants. */
 @media (max-width: 920px) {
-  .site-header { z-index: 10000 !important; }
-  body.mobile-menu-open::after {
+  .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10000 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    isolation: isolate;
+  }
+  .site-header::after {
     content: "";
+    display: block;
     position: fixed;
-    inset: calc(var(--nav-h) + env(safe-area-inset-top)) 0 0;
-    z-index: 9998;
-    background: rgba(0, 0, 0, .48);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
+    top: var(--nav-h);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    background: rgba(0,0,0,.48);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+  body.mobile-menu-open .site-header::after {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .site-header .nav {
+    position: relative;
+    z-index: 2;
   }
   .site-header .nav-menu,
   .site-header .nav-menu.is-open {
     position: fixed !important;
-    top: calc(var(--nav-h) + env(safe-area-inset-top)) !important;
+    top: var(--nav-h) !important;
     right: 0 !important;
     bottom: 0 !important;
     left: auto !important;
@@ -1434,41 +1456,39 @@ html.lenis.lenis-stopped {
     min-height: 0 !important;
     max-height: none !important;
     margin: 0 !important;
-    padding: 34px 28px calc(28px + env(safe-area-inset-bottom)) !important;
+    padding: 32px 26px calc(28px + env(safe-area-inset-bottom)) !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
     gap: 8px !important;
-    overflow-x: hidden !important;
     overflow-y: auto !important;
-    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     list-style: none !important;
-    background: linear-gradient(145deg, rgba(38, 49, 57, .98), rgba(8, 15, 21, .985)) !important;
-    border-left: 1px solid rgba(224, 240, 248, .24);
-    box-shadow: -18px 0 55px rgba(0, 0, 0, .38), inset 1px 0 0 rgba(255,255,255,.10);
-    -webkit-backdrop-filter: blur(28px) saturate(145%);
-    backdrop-filter: blur(28px) saturate(145%);
+    background: linear-gradient(145deg, rgba(38,49,57,.99), rgba(8,15,21,.99)) !important;
+    border-left: 1px solid rgba(224,240,248,.24) !important;
+    box-shadow: -18px 0 55px rgba(0,0,0,.38), inset 1px 0 0 rgba(255,255,255,.10) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(145%) !important;
+    backdrop-filter: blur(28px) saturate(145%) !important;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translate3d(105%, 0, 0) !important;
+    transform: translate3d(105%,0,0) !important;
     transition: transform .32s cubic-bezier(.2,.75,.25,1), opacity .28s ease, visibility .28s ease !important;
-    z-index: 10002 !important;
+    z-index: 10001 !important;
   }
   .site-header .nav-menu.is-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translate3d(0, 0, 0) !important;
+    transform: translate3d(0,0,0) !important;
   }
   .site-header .nav-menu li {
     display: flex !important;
     flex: 0 0 auto !important;
     width: 100% !important;
     margin: 0 !important;
-    justify-content: stretch !important;
   }
   .site-header .nav-menu .nav-link {
     display: flex !important;
@@ -1477,53 +1497,27 @@ html.lenis.lenis-stopped {
     align-items: center !important;
     justify-content: flex-start !important;
     padding: 10px 4px !important;
-    color: rgba(245, 249, 252, .94) !important;
+    color: rgba(245,249,252,.94) !important;
     font-size: 14px !important;
-    font-weight: 500;
     letter-spacing: .035em !important;
-    line-height: 1.35;
     text-align: left !important;
-    border-bottom: 1px solid rgba(225, 240, 248, .10);
-  }
-  .site-header .nav-menu .nav-link.is-active {
-    color: #fff !important;
-    padding-left: 12px !important;
-    border-left: 2px solid rgba(225, 240, 248, .85);
+    border-bottom: 1px solid rgba(225,240,248,.10) !important;
   }
   .site-header .nav-menu .nav-cta {
-    display: flex !important;
-    width: 100% !important;
-    min-height: 46px !important;
     justify-content: center !important;
     margin-top: 14px !important;
-    padding: 10px 16px !important;
     color: #111a20 !important;
-    background: linear-gradient(135deg, #f4f8fa, #b9cbd4) !important;
-    border: 1px solid rgba(255,255,255,.65) !important;
-    border-radius: 12px;
+    background: linear-gradient(135deg,#f4f8fa,#b9cbd4) !important;
+    border-radius: 12px !important;
   }
-  .site-header .nav-toggle {
-    position: relative !important;
-    z-index: 10003 !important;
-    touch-action: manipulation;
-  }
-  .site-header .nav-toggle span {
-    transition: transform .25s ease, opacity .2s ease;
-  }
-  .site-header .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-  .site-header .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .site-header .nav-toggle[aria-expanded="true"] span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
+  .site-header .nav-toggle { position: relative !important; z-index: 10002 !important; }
 }
 @media (max-width: 420px) {
   .site-header .nav-menu,
   .site-header .nav-menu.is-open {
-    width: min(86vw, 320px) !important;
-    padding-left: 24px !important;
-    padding-right: 24px !important;
+    width: min(86vw,320px) !important;
+    padding-left: 22px !important;
+    padding-right: 22px !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
