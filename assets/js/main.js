@@ -333,7 +333,7 @@
 })();
 
 
-/* ---------- iPhone background video playback ---------- */
+/* ---------- Resilient background video playback ---------- */
 (function () {
   var video = document.querySelector(".background-video");
   if (!video) return;
@@ -345,20 +345,44 @@
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "true");
 
+  var resumeAttempts = [0, 300, 1000];
+
   function startBackgroundVideo() {
     if (document.visibilityState === "hidden") return;
-    var attempt = video.play();
-    if (attempt && typeof attempt.catch === "function") {
-      attempt.catch(function () {
-        /* iOS may defer autoplay until the first user interaction. */
-      });
+
+    // Browsers may suspend or pause video decoding while its tab is in the background.
+    if (video.ended) {
+      try { video.currentTime = 0; } catch (error) {}
     }
+
+    resumeAttempts.forEach(function (delay) {
+      window.setTimeout(function () {
+        if (document.visibilityState === "hidden" || !video.isConnected) return;
+        if (video.paused || video.ended) {
+          var attempt = video.play();
+          if (attempt && typeof attempt.catch === "function") {
+            attempt.catch(function () {
+              // Autoplay restrictions can still require a user gesture on some devices.
+            });
+          }
+        }
+      }, delay);
+    });
   }
 
   video.addEventListener("loadedmetadata", startBackgroundVideo);
   video.addEventListener("canplay", startBackgroundVideo);
-  document.addEventListener("visibilitychange", startBackgroundVideo);
+  video.addEventListener("stalled", startBackgroundVideo);
+  video.addEventListener("error", function () {
+    // If the browser temporarily drops the media pipeline, retry when the page is active again.
+    if (document.visibilityState !== "hidden") startBackgroundVideo();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") startBackgroundVideo();
+  });
   window.addEventListener("pageshow", startBackgroundVideo);
+  window.addEventListener("focus", startBackgroundVideo);
+  window.addEventListener("online", startBackgroundVideo);
   window.addEventListener("touchstart", startBackgroundVideo, { once: true, passive: true });
   window.addEventListener("pointerdown", startBackgroundVideo, { once: true, passive: true });
   startBackgroundVideo();
