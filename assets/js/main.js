@@ -54,6 +54,41 @@
     window.setTimeout(finishIntro, prefersReducedMotion ? 900 : 2850);
   }
 
+  /* Local typing only. Keep the same input focused across lines. */
+  var terminalInput = $("#terminal-input");
+  if (terminalInput) {
+    var terminalBody = terminalInput.closest(".terminal-body");
+    var promptLabel = terminalInput.labels[0];
+    terminalBody.setAttribute("data-lenis-prevent", "");
+
+    function nextPrompt(event) {
+      if (event.isComposing) return;
+      event.preventDefault();
+      if (!terminalBody.style.height) {
+        terminalBody.style.height = getComputedStyle(terminalBody).height;
+        terminalBody.style.overflowY = "auto";
+        terminalBody.style.overscrollBehavior = "contain";
+      }
+      var line = document.createElement("span");
+      var symbol = document.createElement("span");
+      symbol.className = "t-prompt";
+      symbol.textContent = "$";
+      line.append(symbol, " " + terminalInput.value + "\n");
+      promptLabel.before(line);
+      terminalInput.value = "";
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+
+    terminalInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") nextPrompt(event);
+    });
+    terminalInput.addEventListener("beforeinput", function (event) {
+      if (event.inputType === "insertLineBreak" || event.inputType === "insertParagraph") {
+        nextPrompt(event);
+      }
+    });
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
