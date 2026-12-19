@@ -68,16 +68,72 @@
   </script>
 </head>
 <body>
-  <!-- D-Doss opening animation -->
-  <div class="intro-screen" id="intro-screen" role="status" aria-label="Welcome to D-Doss portfolio">
-    <div class="intro-noise" aria-hidden="true"></div>
-    <div class="intro-content">
-      <div class="intro-wordmark" aria-label="D-Doss">
-        <span class="intro-d">D</span><span class="intro-hyphen">-</span><span class="intro-doss">Doss</span>
-      </div>
-      <span class="intro-underline" aria-hidden="true"></span>
-      <span class="intro-caption">COMPUTER SYSTEMS <i>·</i> NETWORKING <i>·</i> TECHNOLOGY</span>
-    </div><span class="intro-index" aria-hidden="true">D-DOSS.MY</span>
+  <!-- D-Doss desk illustration -->
+  <style>
+    .desk-intro { position:fixed; inset:0; z-index:100000; display:grid; place-items:center; background:#f7f5f1; animation:deskExit .48s cubic-bezier(.7,0,.3,1) 2.55s forwards }
+    .desk-intro svg { width:min(96vw,680px,130vh); height:auto; animation:deskIn .55s cubic-bezier(.18,.95,.3,1.2) both }
+    .desk-intro .look { transform-origin:190px 168px; animation:deskLook 2.6s both }
+    .desk-intro .eyes { transform-origin:185px 125px; animation:deskBlink 2.5s }
+    .desk-intro .kitten { animation:deskCat .54s .45s cubic-bezier(.2,.85,.36,1.35) both }
+    .desk-intro .paw { transform-origin:345px 222px; animation:deskTap 1s .86s both }
+    .desk-intro .tail { transform-origin:406px 244px; animation:deskTail .75s ease-in-out infinite alternate }
+    .desk-intro .pop { transform-origin:315px 212px; animation:deskPop .65s 1.29s both }
+    .desk-intro .name { animation:deskIn .46s 1.35s cubic-bezier(.18,.95,.3,1.22) both }
+    .desk-intro .line { stroke-dasharray:240; animation:deskDraw .5s 1.72s both }
+    @keyframes deskIn { from { opacity:0; transform:translateY(19px) } }
+    @keyframes deskLook { 0%,28% { transform:rotate(4deg) } 43%,51% { transform:translate(5px,-3px) rotate(-5deg) } 56% { transform:translateY(-12px) rotate(-8deg) } 70%,100% { transform:rotate(3deg) } }
+    @keyframes deskBlink { 0%,22%,29%,63%,70%,100% { transform:scaleY(1) } 25%,66% { transform:scaleY(.05) } }
+    @keyframes deskCat { from { transform:translateY(133px) } }
+    @keyframes deskTap { 0%,100% { transform:rotate(-54deg) } 38% { transform:rotate(30deg) } 47%,63% { transform:rotate(0) } }
+    @keyframes deskTail { from { transform:rotate(-14deg) } to { transform:rotate(12deg) } }
+    @keyframes deskPop { 0%,100% { opacity:0; transform:scale(.35) } 22%,65% { opacity:1; transform:scale(1) } }
+    @keyframes deskDraw { from { stroke-dashoffset:240 } to { stroke-dashoffset:0 } }
+    @keyframes deskExit { to { transform:translateY(-101%); visibility:hidden } }
+    @media (prefers-reduced-motion:reduce) { .desk-intro { display:none } }
+  </style>
+  <div id="intro-screen" class="desk-intro" role="status" aria-label="Opening d-doss.my">
+    <svg viewBox="0 0 500 370" fill="#f7f5f1" stroke="#19191c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <defs><clipPath id="desk-edge"><path d="M0 0H500V254H0z"/></clipPath></defs>
+      <g clip-path="url(#desk-edge)">
+        <!-- Hoodie and collar -->
+        <path fill="#e63739" d="M80 266Q81 201 130 185C100 157 147 151 185 164Q245 153 231 188Q270 206 272 265Z"/>
+        <path d="M155 150L152 185L189 207L205 177L204 145"/>
+        <path fill="none" d="M130 185Q147 185 189 207L228 186M157 202L161 235M199 207L201 230M116 224L110 254"/>
+        <g class="look">
+          <path d="M130 103Q128 56 188 57Q242 60 236 120L242 139L233 143Q231 183 189 178Q156 175 144 151C114 161 110 124 132 125Z"/>
+          <path fill="#19191c" d="M136 132Q112 113 118 90L105 96Q104 76 129 68L114 63Q128 46 150 50Q140 41 145 33Q158 46 182 42C231 25 256 53 245 86Q241 99 217 97L222 83Q200 104 169 94L176 83Q144 89 146 131Z"/>
+          <path fill="none" stroke="#f7f5f1" stroke-width="2.5" d="M137 67Q146 58 163 60M175 57Q192 50 200 52"/>
+          <path fill="none" d="M130 135L138 142M144 120L165 123M203 123Q209 119 214 123M194 155Q203 162 212 153"/>
+          <g stroke-width="3.5"><circle cx="184" cy="125" r="19"/><ellipse cx="229" cy="123" rx="15" ry="18"/></g>
+          <g class="eyes" fill="#19191c" stroke="none"><ellipse cx="190" cy="125" rx="3.6" ry="6"/><ellipse cx="234" cy="123" rx="3.6" ry="6"/></g>
+          <path stroke="#e63739" stroke-width="3" d="M164 145l-2 4m8-3-2 4"/>
+        </g>
+        <!-- Cat peeking over the desk -->
+        <g class="kitten">
+          <path class="tail" d="M403 248Q444 250 438 215C433 198 449 192 454 208Q470 260 407 266Z" fill="#19191c"/>
+          <path fill="#19191c" d="M339 259Q329 228 352 207Q324 191 340 165L343 137L365 154Q377 151 387 155L409 138L408 168Q422 197 398 209Q425 229 417 260Z"/>
+          <path stroke="none" d="M361 252Q353 218 379 209Q400 222 393 255Z"/>
+          <g stroke="none"><ellipse cx="357" cy="180" rx="8" ry="10"/><ellipse cx="387" cy="180" rx="8" ry="10"/></g>
+          <path d="M354 180v3m30-3v3M340 189l-15-3m15 10-13 3m80-10 15-4m-15 11 14 3"/>
+          <path stroke="#f7f5f1" fill="none" stroke-width="2.6" d="M368 191l4 3 4-3m-4 3q-4 8-9 3m9-3q4 8 9 3"/>
+          <path stroke="#e63739" stroke-width="6" d="M353 210q23 6 43 0"/>
+        </g>
+        <!-- Laptop -->
+        <path fill="#d7d7db" d="M176 246L194 167Q195 161 202 161H320Q329 161 327 169L308 247Z"/>
+        <path d="M127 243H317L314 253H142Q127 253 127 243Z"/>
+        <path fill="#19191c" stroke="none" d="M245 191h10c20 0 16 26-3 26h-13zm6 6-3 14h4c9 0 12-14 2-14z" fill-rule="evenodd"/>
+        <g class="kitten">
+          <path class="paw" d="M357 212Q344 209 333 223L314 231C300 233 300 248 315 247L344 242Q360 236 360 225" fill="#f7f5f1"/>
+          <path d="M378 253Q377 233 393 235Q405 235 405 253Z"/>
+        </g>
+        <path class="pop" fill="none" stroke="#e63739" stroke-width="5" d="M319 215l9-12m-22 9-4-12m-8 19-11-6"/>
+      </g>
+      <path d="M45 254H455M24 254H32M467 254H474"/>
+      <g class="name" stroke="none" fill="#19191c">
+        <text x="250" y="316" text-anchor="middle" font-family="Quicksand,Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="-2">d-doss.my</text>
+        <path class="line" fill="none" stroke="#e63739" stroke-width="5" d="M148 332Q215 320 352 330"/>
+      </g>
+    </svg>
   </div>
 
   <video class="background-video" autoplay muted loop playsinline webkit-playsinline="true" preload="auto" disablepictureinpicture aria-hidden="true">
