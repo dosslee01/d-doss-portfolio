@@ -70,8 +70,11 @@
 <body>
   <!-- D-Doss desk illustration -->
   <style>
-    .desk-intro { position:fixed; inset:0; z-index:100000; display:grid; place-items:center; background:#f7f5f1; animation:deskExit .48s cubic-bezier(.7,0,.3,1) 2.55s forwards }
-    .desk-intro svg { width:min(96vw,680px,130vh); height:auto; animation:deskIn .55s cubic-bezier(.18,.95,.3,1.2) both }
+    .desk-intro { position:fixed; inset:0; margin:0; border:0; padding:0; width:100%; height:100%; max-width:none; max-height:none; background:#f7f5f1; overflow:hidden }
+    .desk-intro[open] { display:grid; place-items:center }
+    .desk-intro::backdrop { background:#f7f5f1 }
+    html:has(.desk-intro[open]) { overflow:hidden }
+    .desk-intro svg { width:min(68vw,370px,78vh); height:auto; animation:deskIn .55s cubic-bezier(.18,.95,.3,1.2) both, deskExit .3s ease-in 2.55s forwards }
     .desk-intro .look { transform-origin:190px 168px; animation:deskLook 2.6s both }
     .desk-intro .eyes { transform-origin:185px 125px; animation:deskBlink 2.5s }
     .desk-intro .kitten { animation:deskCat .54s .45s cubic-bezier(.2,.85,.36,1.35) both }
@@ -88,10 +91,10 @@
     @keyframes deskTail { from { transform:rotate(-14deg) } to { transform:rotate(12deg) } }
     @keyframes deskPop { 0%,100% { opacity:0; transform:scale(.35) } 22%,65% { opacity:1; transform:scale(1) } }
     @keyframes deskDraw { from { stroke-dashoffset:240 } to { stroke-dashoffset:0 } }
-    @keyframes deskExit { to { transform:translateY(-101%); visibility:hidden } }
+    @keyframes deskExit { to { opacity:0 } }
     @media (prefers-reduced-motion:reduce) { .desk-intro { display:none } }
   </style>
-  <div id="intro-screen" class="desk-intro" role="status" aria-label="Opening d-doss.my">
+  <dialog id="desk-welcome" class="desk-intro" aria-label="Opening d-doss.my">
     <svg viewBox="0 0 500 370" fill="#f7f5f1" stroke="#19191c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <defs><clipPath id="desk-edge"><path d="M0 0H500V254H0z"/></clipPath></defs>
       <g clip-path="url(#desk-edge)">
@@ -134,7 +137,15 @@
         <path class="line" fill="none" stroke="#e63739" stroke-width="5" d="M148 332Q215 320 352 330"/>
       </g>
     </svg>
-  </div>
+  </dialog>
+  <script>
+    (function () {
+      const welcome = document.getElementById("desk-welcome");
+      if (!welcome.showModal || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      welcome.showModal();
+      setTimeout(function () { welcome.close(); welcome.remove(); }, 2850);
+    })();
+  </script>
 
   <video class="background-video" autoplay muted loop playsinline webkit-playsinline="true" preload="auto" disablepictureinpicture aria-hidden="true">
     <source src="/assets/video/71122-537102350_4k_under25mb.mp4" type="video/mp4">
