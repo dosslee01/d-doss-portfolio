@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#38bdf8"/>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#263c49"/>
+      <stop offset=".52" stop-color="#0b1720"/>
+      <stop offset="1" stop-color="#03070b"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".28" stop-color="#a9c2ce"/>
+      <stop offset=".52" stop-color="#f5fbff"/>
+      <stop offset=".78" stop-color="#829eaa"/>
+      <stop offset="1" stop-color="#ffffff"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#05070d"/>
-  <rect x="4" y="4" width="56" height="56" rx="11" fill="url(#g)"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" fill="#ffffff">DL</text>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#glass)" stroke="#a9c8d6" stroke-opacity=".48" stroke-width="1.5"/>
+  <path d="M7 18 Q32 3 57 14" fill="none" stroke="#e5f5fc" stroke-opacity=".2" stroke-width="2"/>
+  <text x="32" y="46" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="43" letter-spacing="-3" fill="url(#metal)">D</text>
 </svg>
