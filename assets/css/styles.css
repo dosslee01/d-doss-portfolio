@@ -1390,3 +1390,19 @@ main > section.section:not(.hero) .section-head {
   color: #ffffff;
   background: rgba(92, 151, 178, .55);
 }
+
+
+/* Butter-smooth scrolling (Lenis). Keep native behaviour as a graceful fallback. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+html.lenis.lenis-stopped {
+  overflow: hidden;
+}
