@@ -1288,7 +1288,8 @@ main > section.section:not(.hero) .section-head {
 .about-card {
   width: 100%;
   max-width: 460px;
-  justify-self: end;
+  justify-self: center;
+  align-self: center;
   padding: clamp(30px, 3vw, 42px);
 }
 .about-card h3 {
