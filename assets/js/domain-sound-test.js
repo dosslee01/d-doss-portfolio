@@ -39,15 +39,18 @@
     animation:"none", opacity:"0", transform:"none", fontWeight:"500", textAlign:"center"
   });
   screen.append(caption);
-  const play = document.createElement("button");
-  play.textContent = "▶  Play with sound";
-  Object.assign(play.style, {
-    position:"absolute", top:"calc(50% + min(18vw, 21vh, 142px))", zIndex:"4",
-    color:"#e5f6ff", background:"#142430", border:"1px solid #638798",
-    font:"600 14px Inter, sans-serif", padding:"15px 24px", borderRadius:"30px", cursor:"pointer"
-  });
-  screen.append(play);
   let audio;
+  function enableSound() {
+    try {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!audio) audio = new Context();
+      if (audio.state !== "running") audio.resume().catch(()=>{});
+    } catch (_) { /* Animation is independent of audio availability. */ }
+  }
+  for (const event of ["click","touchend","keydown"]) {
+    screen.addEventListener(event, enableSound, {passive:true});
+  }
+  enableSound();
   function finish() {
     screen.remove();
     if (audio && audio.state !== "closed") audio.close().catch(()=>{});
@@ -81,28 +84,18 @@
   function center() {
     logo.style.transform = "translateX(" + (slot.offsetWidth - rows[last].offsetWidth)/2 + "px)";
   }
-  let start, active = 2;
-  rows[2].style.opacity = "1";
-  play.addEventListener("click", () => {
-    try {
-      const Context = window.AudioContext || window.webkitAudioContext;
-      audio = new Context();
-      audio.resume().catch(()=>{});
-    } catch (_) { /* Keep the visual preview available without Web Audio. */ }
-    play.remove();
-    setTimeout(finish, 7400);
-    if (reduced) {
-      rows[2].style.opacity = "0";
-      rows[last].style.opacity = "1";
-      center();
-      caption.style.opacity = "1";
-      setTimeout(()=>sound(last),100);
-      setTimeout(finish,2100);
-      return;
-    }
-    start = performance.now();
-    requestAnimationFrame(frame);
-  }, {once:true});
+  const start = performance.now();
+  let active = 2;
+  if (reduced) {
+    rows[last].style.opacity = "1";
+    center();
+    caption.style.opacity = "1";
+    setTimeout(()=>sound(last),100);
+    setTimeout(finish,2100);
+    return;
+  }
+  setTimeout(finish,7400);
+  requestAnimationFrame(frame);
   const ease = t => t*t*(3-2*t);
   const bound = t => Math.max(0,Math.min(1,t));
   // Travel quickly through the middle, easing down over the last few names.
