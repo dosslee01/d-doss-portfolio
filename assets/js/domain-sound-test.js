@@ -39,7 +39,8 @@
     animation:"none", opacity:"0", transform:"none", fontWeight:"500", textAlign:"center"
   });
   screen.append(caption);
-  const audio = new Audio("/assets/audio/domain-reel.mp3");
+  const audio = new Audio("/assets/audio/soft-ticks.mp3");
+  audio.preload = "auto";
   const retry = document.createElement("button");
   retry.type = "button";
   retry.textContent = "Replay with sound";
@@ -80,6 +81,10 @@
     animation = requestAnimationFrame(frame);
   }
   retry.addEventListener("click",begin);
+  // A tap anywhere on the intro can restart the full track if autoplay failed.
+  screen.addEventListener("click", () => {
+    if (retry.isConnected && audio.paused) begin();
+  });
   function center() {
     logo.style.transform = "translateX(" + (slot.offsetWidth - rows[last].offsetWidth)/2 + "px)";
   }
