@@ -1,0 +1,27 @@
+/* Start white even before the deferred reel script runs. */
+#intro-screen { background: white; }
+#intro-screen > * { visibility: hidden; }
+#domain-preview .domain-reel {
+  background: white;
+  --ink: #09131c;
+}
+#domain-preview .domain-reel span {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+#domain-preview .domain-reel .final-domain { color: #126088 !important; }
+#domain-preview.landed .domain-reel {
+  background: transparent;
+  --ink: #f5faff;
+  transition: background-color .42s cubic-bezier(.76,0,.24,1);
+}
+#domain-preview.landed .domain-reel span {
+  transition: color .42s cubic-bezier(.76,0,.24,1);
+}
+#domain-preview.landed .domain-reel .final-domain { color: #a9e2ff !important; }
+#domain-preview.landed .domain-reel > span > span:first-child {
+  text-shadow: 0 0 .32em #bce5ff38 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #domain-preview.landed .domain-reel, #domain-preview.landed .domain-reel span { transition:none; }
+}
