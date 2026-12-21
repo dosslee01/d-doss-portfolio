@@ -30,15 +30,21 @@
   // Run the domain timer independently of the shorter standard intro.
   screen.id = "domain-preview";
   screen.setAttribute("aria-label","D-Doss.my");
-  screen.replaceChildren(stage);
+  const caption = screen.querySelector(".intro-caption");
+  Object.assign(caption.style, {
+    position:"absolute", top:"calc(50% + min(10vw, 11vh, 94px))",
+    animation:"none", opacity:"0", transform:"none", fontWeight:"500", textAlign:"center"
+  });
+  screen.replaceChildren(stage, caption);
   const finish = () => screen.remove();
-  setTimeout(finish, reduced ? 1050 : 6400);
+  setTimeout(finish, reduced ? 1800 : 7600);
   function center() {
     logo.style.transform = "translateX(" + (slot.offsetWidth - rows[last].offsetWidth)/2 + "px)";
   }
   if (reduced) {
     rows[last].style.opacity = "1";
     center();
+    caption.style.opacity = "1";
     return;
   }
   const start = performance.now();
@@ -71,10 +77,13 @@
       row.style.transform = "translateY("+(d*100)+"%) scale("+(.81+.19*focus)+")";
     });
     if (ms<4480) return requestAnimationFrame(frame);
-    setTimeout(zoom,360);
+    caption.animate([{opacity:0,transform:"translateY(9px)"},{opacity:1,transform:"none"}],
+      {duration:480,easing:"ease-out",fill:"forwards"});
+    setTimeout(zoom,1350);
   }
   function zoom() {
     center();
+    caption.animate([{opacity:1},{opacity:0}],{duration:210,fill:"forwards"});
     screen.classList.add("is-leaving");
     stage.animate([{transform:"scale(1)"},{transform:"scale(7)"}],
       {duration:1030,easing:"cubic-bezier(.65,0,.25,1)",fill:"forwards"});
