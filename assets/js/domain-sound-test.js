@@ -39,63 +39,50 @@
     animation:"none", opacity:"0", transform:"none", fontWeight:"500", textAlign:"center"
   });
   screen.append(caption);
-  let audio;
-  function enableSound() {
-    try {
-      const Context = window.AudioContext || window.webkitAudioContext;
-      if (!audio) audio = new Context();
-      if (audio.state !== "running") audio.resume().catch(()=>{});
-    } catch (_) { /* Animation is independent of audio availability. */ }
-  }
-  for (const event of ["click","touchend","keydown"]) {
-    screen.addEventListener(event, enableSound, {passive:true});
-  }
-  enableSound();
+  const audio = new Audio("/assets/audio/domain-reel.mp3");
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "Replay with sound";
+  Object.assign(retry.style, {
+    position:"fixed", bottom:"max(25px,env(safe-area-inset-bottom))", left:"50%",
+    transform:"translateX(-50%)", zIndex:"100001", borderRadius:"32px", cursor:"pointer",
+    padding:"14px 24px", font:"600 15px Inter, sans-serif", whiteSpace:"nowrap",
+    border:"1px solid #84afc2", background:"#102331", color:"white"
+  });
+  let start, timer, animation, run = 0;
   function finish() {
     screen.remove();
-    if (audio && audio.state !== "closed") audio.close().catch(()=>{});
+    audio.pause();
   }
-  // Each pulse is synthesized locally. The final click has a second lower contact.
-  function sound(i) {
-    if (!audio || audio.state !== "running" || document.hidden) return;
-    const click = i === last;
-    const t = audio.currentTime;
-    function pulse(at, high, low, level, duration) {
-      const osc = audio.createOscillator(), gain = audio.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(high, at);
-      osc.frequency.exponentialRampToValueAtTime(low, at + duration);
-      gain.gain.setValueAtTime(0, at);
-      gain.gain.linearRampToValueAtTime(level, at + .001);
-      gain.gain.exponentialRampToValueAtTime(.0001, at + duration);
-      osc.connect(gain).connect(audio.destination);
-      osc.start(at);
-      osc.stop(at + duration + .002);
+  function begin() {
+    const token = ++run;
+    clearTimeout(timer);
+    cancelAnimationFrame(animation);
+    retry.remove();
+    if (!screen.isConnected) document.body.prepend(screen);
+    screen.classList.remove("is-leaving");
+    screen.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    caption.style.opacity = "0";
+    start = performance.now();
+    audio.currentTime = 0;
+    audio.play().then(()=>{
+      if (run === token) start = performance.now() - audio.currentTime*1000;
+    }).catch(()=>{
+      if (run === token) document.body.append(retry);
+    });
+    if (reduced) {
+      rows[last].style.opacity = "1";
+      center();
+      caption.style.opacity = "1";
+      timer = setTimeout(finish,5300);
+      return;
     }
-    if (click) {
-      pulse(t, 3200, 460, .29, .032);
-      pulse(t+.026, 1220, 240, .24, .058);
-    } else {
-      const frequency = 1060 + 36*i;
-      pulse(t, frequency, frequency*.51, .115, .047);
-      pulse(t, frequency*1.8, frequency, .055, .019);
-    }
+    animation = requestAnimationFrame(frame);
   }
+  retry.addEventListener("click",begin);
   function center() {
     logo.style.transform = "translateX(" + (slot.offsetWidth - rows[last].offsetWidth)/2 + "px)";
   }
-  const start = performance.now();
-  let active = 2;
-  if (reduced) {
-    rows[last].style.opacity = "1";
-    center();
-    caption.style.opacity = "1";
-    setTimeout(()=>sound(last),100);
-    setTimeout(finish,2100);
-    return;
-  }
-  setTimeout(finish,7400);
-  requestAnimationFrame(frame);
   const ease = t => t*t*(3-2*t);
   const bound = t => Math.max(0,Math.min(1,t));
   // Travel quickly through the middle, easing down over the last few names.
@@ -113,11 +100,6 @@
     if (!screen.isConnected) return;
     const ms = Math.max(0,now-start);
     const index = position(ms);
-    const current = ms >= 4030 ? last : Math.min(last-1, Math.floor(index + .002));
-    if (current > active) {
-      sound(current);
-      active = current;
-    }
     const settle = ease(bound((ms-4010)/470));
     const shift = (slot.offsetWidth-rows[last].offsetWidth)*.5*settle;
     logo.style.transform = "translateX("+shift+"px)";
@@ -129,10 +111,10 @@
       row.style.opacity = i===last ? strength : strength*(1-settle);
       row.style.transform = "translateY("+(d*100)+"%) scale("+(.81+.19*focus)+")";
     });
-    if (ms<4480) return requestAnimationFrame(frame);
+    if (ms<4480) { animation = requestAnimationFrame(frame); return; }
     caption.animate([{opacity:0,transform:"translateY(9px)"},{opacity:1,transform:"none"}],
       {duration:480,easing:"ease-out",fill:"forwards"});
-    setTimeout(zoom,1350);
+    timer = setTimeout(zoom,1350);
   }
   function zoom() {
     center();
@@ -140,6 +122,7 @@
     screen.classList.add("is-leaving");
     stage.animate([{transform:"scale(1)"},{transform:"scale(7)"}],
       {duration:1030,easing:"cubic-bezier(.65,0,.25,1)",fill:"forwards"});
-    setTimeout(finish,1080);
+    timer = setTimeout(finish,1080);
   }
+  begin();
 })();
