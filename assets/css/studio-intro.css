@@ -52,6 +52,9 @@
   animation: studio-zoom .91s 3.49s cubic-bezier(.62,0,.29,1) forwards;
 }
 .studio-end {
+  /* Extend the gradient past the y without moving the wordmark. */
+  padding: .18em;
+  margin: -.18em;
   background: linear-gradient(120deg,#effcff 0%,#aadcff 48%,#76a6fd 100%);
   background-clip:text;
   -webkit-background-clip:text;
@@ -81,3 +84,4 @@
 @media (prefers-reduced-motion: reduce) {
   .studio {display:none}
 }
+
