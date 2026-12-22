@@ -25,3 +25,55 @@
 @media (prefers-reduced-motion: reduce) {
   #domain-preview.landed .domain-reel, #domain-preview.landed .domain-reel span { transition:none; }
 }
+
+/* The pointer is decorative. The intro continues without a real tap. */
+@media (prefers-reduced-motion: no-preference) {
+  #domain-preview.landed .domain-reel,
+  #domain-preview.landed .domain-reel span { transition-delay: .14s; }
+  #domain-preview.landed .final-domain {
+    --hit-x: 91%;
+    --hit-y: 63%;
+    transform-origin: var(--hit-x) var(--hit-y) !important;
+    animation: domainPress .38s .21s both;
+  }
+  .landed .final-domain::after, .landed .final-domain::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: var(--hit-x);
+    top: var(--hit-y);
+    opacity: 0;
+  }
+  .landed .final-domain::after {
+    width: .39em;
+    height: .5em;
+    background: url("/assets/img/domain-pointer.svg") center/contain no-repeat;
+    transform-origin: top left;
+    animation: pointerTap .92s both;
+  }
+  .landed .final-domain::before {
+    width: .95em;
+    height: .95em;
+    border: max(1.5px,.028em) solid #85deff;
+    border-radius: 50%;
+    animation: domainRipple .48s .31s ease-out both;
+  }
+  @keyframes pointerTap {
+    0% { transform: translate(.72em,.68em); opacity: 0; }
+    12% { opacity: 1; }
+    24% { transform: translate(0,0); }
+    34% { transform: scale(.81); }
+    47%, 70% { transform: scale(1); opacity: 1; }
+    100% { transform: translate(.35em,.32em); opacity: 0; }
+  }
+  @keyframes domainPress {
+    0%,100% { scale: 1; }
+    26% { scale: .86; }
+    64% { scale: 1.045; }
+  }
+  @keyframes domainRipple {
+    from { transform: translate(-50%,-50%) scale(.16); opacity: 1; }
+    40% { opacity: .92; }
+    to { transform: translate(-50%,-50%) scale(1.28); opacity: 0; }
+  }
+}
