@@ -1,6 +1,10 @@
-/* Test the light-to-dark transition on the final domain. */
+/* Switch from white to dark when the domain lands on .my. */
 (function () {
-  if (!Element.prototype.animate) return;
+  if (!Element.prototype.animate || ["#original-zoom", "#dots-test", "#logo-test"].includes(location.hash)) {
+    const theme = document.getElementById("day-night-theme");
+    if (theme) theme.remove();
+    return;
+  }
   const screen = document.getElementById("intro-screen");
   if (!screen) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
