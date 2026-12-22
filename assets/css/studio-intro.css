@@ -8,7 +8,7 @@
   color: #151519;
   font: 650 min(11.4vw, 15vh, 112px)/1.1 -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -.064em;
-  animation: studio-exit .76s 3.68s cubic-bezier(.56,0,.26,1) forwards;
+  animation: studio-exit .76s 4.24s cubic-bezier(.56,0,.26,1) forwards;
 }
 .studio-light, .studio-dark {
   position: absolute;
@@ -18,7 +18,7 @@
 }
 .studio-name { display: flex; white-space: nowrap; }
 .studio-light .studio-name {
-  animation: studio-arrive .56s cubic-bezier(.23,.8,.27,1) both, studio-center .54s 1.63s cubic-bezier(.45,0,.16,1) both;
+  animation: studio-arrive .56s cubic-bezier(.23,.8,.27,1) both, studio-center .54s 2.19s cubic-bezier(.45,0,.16,1) both;
 }
 .studio-slot {
   position: relative;
@@ -26,12 +26,12 @@
   height: 1.1em;
 }
 .studio-slot::before { content:".my"; visibility:hidden; }
-.studio-track span:not(:last-child) { animation:studio-fade .32s 1.85s ease-out forwards; }
+.studio-track span:not(:last-child) { animation:studio-fade .32s 2.41s ease-out forwards; }
 .studio-track {
   position: absolute;
   left: 0;
   top: 0;
-  animation: studio-roll 1.84s .38s cubic-bezier(.42,0,.13,1) both;
+  animation: studio-roll 2.40s .38s cubic-bezier(.42,0,.13,1) both;
 }
 .studio-track span { display:block; height:1.1em; }
 .studio-track span:last-child { color: #1463cb; }
@@ -45,11 +45,11 @@
   background: radial-gradient(ellipse 66% 54% at 50% 116%, #174466, #091929 51%, transparent 100%), #04070c;
   color: #f7f9ff;
   clip-path: circle(0 at calc(50% + .98em) calc(50% + .3em));
-  animation: studio-iris .83s 2.18s cubic-bezier(.66,0,.24,1) forwards;
+  animation: studio-iris .83s 2.74s cubic-bezier(.66,0,.24,1) forwards;
 }
 .studio-lockup {
   position: relative;
-  animation: studio-zoom .91s 3.49s cubic-bezier(.62,0,.29,1) forwards;
+  animation: studio-zoom .91s 4.05s cubic-bezier(.62,0,.29,1) forwards;
 }
 .studio-end {
   /* Extend the gradient past the y without moving the wordmark. */
@@ -67,7 +67,7 @@
   font-weight:450;
   letter-spacing:.006em;
   color:#c6cfdd;
-  animation: studio-caption .55s 2.68s ease-out both, studio-fade .28s 3.46s ease-in forwards;
+  animation: studio-caption .55s 3.24s ease-out both, studio-fade .28s 4.02s ease-in forwards;
 }
 .studio-caption b { font-weight:500; margin:0 .29em; color:#88a6c2; }
 @keyframes studio-arrive { from { opacity:0; translate:0 .16em; filter:blur(6px) } }
