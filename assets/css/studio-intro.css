@@ -6,6 +6,9 @@
   overflow: hidden;
   background: #fafafc;
   color: #151519;
+  text-rendering: geometricPrecision;
+  font-synthesis: none;
+  -moz-osx-font-smoothing: grayscale;
   font: 650 min(11.4vw, 15vh, 112px)/1.1 -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -.064em;
   animation: studio-exit .76s 4.58s cubic-bezier(.56,0,.26,1) forwards;
@@ -49,6 +52,15 @@
 }
 .studio-lockup {
   position: relative;
+  width: 100%;
+  height: 1.1em;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+}
+/* Keep the glyphs at their actual display size throughout the zoom. */
+.studio-dark .studio-name {
+  letter-spacing: -.064em;
   animation: studio-zoom .91s 4.39s cubic-bezier(.62,0,.29,1) forwards;
 }
 .studio-end {
@@ -61,10 +73,10 @@
   color:transparent;
 }
 .studio-caption {
-  position:absolute; left:50%; top:calc(100% + clamp(12px,2.3vh,24px));
+  position:absolute; inset-inline:0; text-align:center; top:calc(100% + clamp(12px,2.3vh,24px));
   white-space:nowrap;
-  font-size:clamp(9px,2.6vw,17px);
-  font-weight:450;
+  font-size:clamp(11px,2.85vw,18px);
+  font-weight:500;
   letter-spacing:.006em;
   color:#c6cfdd;
   animation: studio-caption .55s 3.58s ease-out both, studio-fade .28s 4.36s ease-in forwards;
@@ -77,11 +89,10 @@
 }
 @keyframes studio-center { from { transform:translateX(-.62em) } to { transform:translateX(0) } }
 @keyframes studio-iris { to { clip-path:circle(120vmax at calc(50% + .98em) calc(50% + .3em)) } }
-@keyframes studio-caption { from { opacity:0; transform:translate(-50%,9px) } to { opacity:1; transform:translate(-50%,0) } }
+@keyframes studio-caption { from { opacity:0; transform:translateY(9px) } to { opacity:1; transform:none } }
 @keyframes studio-fade { to {opacity:0} }
-@keyframes studio-zoom { to {transform:scale(5.5); opacity:0} }
+@keyframes studio-zoom { to {font-size:550%; opacity:0} }
 @keyframes studio-exit { to { opacity:0; visibility:hidden; pointer-events:none } }
 @media (prefers-reduced-motion: reduce) {
   .studio {display:none}
 }
-
