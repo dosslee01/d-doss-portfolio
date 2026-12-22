@@ -31,7 +31,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  animation: studio-roll 2.40s .38s cubic-bezier(.42,0,.13,1) both;
+  animation: studio-roll 2.40s .38s cubic-bezier(.32,.1,.32,1) both;
 }
 .studio-track span { display:block; height:1.1em; }
 .studio-track span:last-child { color: #1463cb; }
@@ -72,8 +72,8 @@
 .studio-caption b { font-weight:500; margin:0 .29em; color:#88a6c2; }
 @keyframes studio-arrive { from { opacity:0; translate:0 .16em; filter:blur(6px) } }
 @keyframes studio-roll {
-  from { transform:translateY(-12.5%) }
-  to { transform:translateY(-87.5%) }
+  from { transform:translateY(-1.1em) }
+  to { transform:translateY(calc(-100% + 1.1em)) }
 }
 @keyframes studio-center { from { transform:translateX(-.62em) } to { transform:translateX(0) } }
 @keyframes studio-iris { to { clip-path:circle(120vmax at calc(50% + .98em) calc(50% + .3em)) } }
