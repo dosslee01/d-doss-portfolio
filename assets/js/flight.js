@@ -32,7 +32,7 @@ const dots=[];
 for(const [lat,...edges] of rows){
  const y=Math.sin(lat*rad),r=Math.cos(lat*rad);
  for(let j=0;j<edges.length;j+=2){
- for(let x=edges[j];x<edges[j+1];x+=1.08/r)dots.push([Math.sin(x*rad)*r,y,Math.cos(x*rad)*r]);
+ for(let x=edges[j];x<edges[j+1];x+=1.08/r)dots.push([Math.sin(x*rad)*r,y,Math.cos(x*rad)*r,x*rad,lat*rad]);
  }
 }
 const cities=[[100,6],[139,36],[55,25],[151,-34],[77,28],[121,14],[104,1],[37,56],[18,-34],[127,37],[116,40],[106,-6]];
@@ -77,11 +77,19 @@ function resize(){
  canvas.width=canvas.height=size;
  ctx.setTransform(size/1000,0,0,size/1000,size/2,size/2);draw(0);
 }
+// Use the same clock as the moving wordmark, including when a tab is suspended.
+const reveal=$('#scene').getAnimations().find(a=>a.animationName==='resolve');
+function smooth(v){
+ v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);
+}
 function draw(t){
+ const progress=!reveal||motion.matches||reveal.playState==='idle'?1:smooth((reveal.currentTime-740)/1660);
+ const shell=smooth((progress-.91)/.09);
  const c=ctx,lon=angle*rad,co=Math.cos(lon),si=Math.sin(lon),ct=Math.cos(tilt*rad),st=Math.sin(tilt*rad);
  const project=([x,y,z])=>{let q=x*si+z*co;return [(x*co-z*si)*305,(q*st-y*ct)*305,q*ct+y*st]};
  function disk(x,y,r,fill){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
  c.clearRect(-500,-500,1000,1000);
+ c.globalAlpha=shell;
  let halo=c.createRadialGradient(0,0,300,0,0,440);
  halo.addColorStop(0,'#75ccff42');halo.addColorStop(.27,'#327da521');halo.addColorStop(1,'#468bff00');disk(0,0,440,halo);
  let bg=c.createRadialGradient(62,60,50,0,0,305);
@@ -95,23 +103,45 @@ function draw(t){
  c.beginPath();c.ellipse(0,-305*ct*Math.sin(i*rad),305*Math.cos(i*rad),305*st*Math.cos(i*rad),0,0,Math.PI*2);c.stroke();
  }
  c.fillStyle='#bde7ff';
- for(const p of dots){
- const [x,y,z]=project(p);if(z<0)continue;
- const w=1.35+z*1.7;c.globalAlpha=.34+z*.56;c.fillRect(x-w/2,y-w/2,w,w);
+ if(progress<1){
+  // Bend the actual latitude and longitude grid from a plane to a sphere.
+  const k=Math.max(.0001,progress),R=150+155*k*k;
+  const pitch=tilt*rad*k,spin=lon*k*k,cosPitch=Math.cos(pitch),sinPitch=Math.sin(pitch);
+  let latitude,curve,height;
+  for(const point of dots){
+   if(point[4]!==latitude){
+    latitude=point[4];curve=Math.cos(latitude*k);height=Math.sin(latitude*k);
+   }
+   const az=point[3]*k-spin,depth=curve*Math.cos(az);
+   const z=depth*cosPitch+height*sinPitch;
+   if(z<=0)continue;
+   const x=R*curve*Math.sin(az)/k;
+   const y=R*((depth-1+k)*sinPitch-height*cosPitch)/k;
+   const w=1.35+z*1.7;
+   c.globalAlpha=(.34+z*.56)*(.8+.2*k)*Math.min(1,12*z);
+   c.fillRect(x-w/2,y-w/2,w,w);
+  }
+ }else{
+  for(const p of dots){
+   const [x,y,z]=project(p);if(z<0)continue;
+   const w=1.35+z*1.7;c.globalAlpha=(.34+z*.56)*Math.min(1,12*z);c.fillRect(x-w/2,y-w/2,w,w);
+  }
  }
  c.globalAlpha=1;
+ if(!shell)return;
  const pts=nodes.map(project),[a,b,front]=pts[0];
  for(let i=1;i<pts.length;i++){
  const [x,y,z]=pts[i];if(front<0||z<0)continue;
  const u=(x+a)*.5+Math.sin(i*5)*90,v=(y+b)*.5-85-Math.abs(x-a)*.37;
- c.globalAlpha=Math.min(1,z*6,front*6);
+ c.globalAlpha=shell*Math.min(1,z*6,front*6);
  c.strokeStyle='#a0ffe1ad';c.lineWidth=1.35;c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(u,v,x,y);c.stroke();
  const f=(t/2600+i*.37)%1,g=1-f;
  disk(g*g*a+2*g*f*u+f*f*x,g*g*b+2*g*f*v+f*f*y,2.6,'white');
  disk(x,y,7,'#78feda40');disk(x,y,3,'#baffea');
  }
- c.globalAlpha=1;
+ c.globalAlpha=shell;
  if(front>0){disk(a,b,18,'#ff985736');disk(a,b,9,'#ff934b');disk(a,b,4,'#fff')}
+ c.globalAlpha=1;
 }
 let prev=0,animation;
 function frame(t){

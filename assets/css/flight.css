@@ -99,18 +99,18 @@ h2{margin:18px 0}
 /* Animate the actual hero wordmark so the landing never switches elements. */
 @supports (height:1svh) and selector(:has(:target)){
  #home{--lift:-43.5svh;--globe-x:-9vw;--globe-y:4svh}
- @media(max-width:760px){#home{--lift:-43svh;--globe-x:0px;--globe-y:-3svh}}
+ @media(max-width:760px){#home{--lift:-43svh;--globe-x:0px;--globe-y:-3svh;--map-scale:.89}}
  html:not(:has(:target)) .title div{
   white-space:nowrap;
   animation:dock 2.7s both;
  }
- html:not(:has(:target)) #scene{animation:resolve 2.7s both}
+ html:not(:has(:target)) #scene{animation:resolve 2.7s backwards}
  html:not(:has(:target)) :is(header,aside,.intro,.title a,.tile,#rotate-tip){
   animation-name:unveil;animation-duration:.72s;animation-delay:2.03s;
   animation-timing-function:cubic-bezier(.22,.72,.22,1);animation-fill-mode:backwards;
  }
  html:not(:has(:target)) .tile{
-  animation:unveil .8s 1.85s backwards,hovering 7s ease-in-out infinite alternate;
+  animation:unveil .8s 2.14s backwards,hovering 7s ease-in-out infinite alternate;
  }
  @keyframes dock{
   0%,34%{transform:translate(calc(50vw - var(--pad) + .06em - 50%),calc(var(--lift) + 50%)) scale(.84);animation-timing-function:cubic-bezier(.65,0,.16,1)}
@@ -119,8 +119,8 @@ h2{margin:18px 0}
   100%{transform:none}
  }
  @keyframes resolve{
-  0%,24%{opacity:0;transform:translate(-50%,-50%) translate(var(--globe-x),var(--globe-y)) scale(3.4);animation-timing-function:cubic-bezier(.54,0,.16,1)}
-  56%{opacity:.52}
+  0%,30%{opacity:.35;transform:translate(-50%,-50%) translate(var(--globe-x),var(--globe-y)) scale(var(--map-scale,1.36));animation-timing-function:cubic-bezier(.54,0,.16,1)}
+  58%{opacity:.68}
   100%{opacity:1;transform:translate(-50%,-50%)}
  }
  @keyframes unveil{from{opacity:0;visibility:hidden;translate:0 12px}to{opacity:1;visibility:visible;translate:0 0}}
