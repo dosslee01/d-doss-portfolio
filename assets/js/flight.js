@@ -83,7 +83,7 @@ function smooth(v){
  v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);
 }
 function draw(t){
- const progress=!reveal||motion.matches||reveal.playState==='idle'?1:smooth((reveal.currentTime-740)/1660);
+ const progress=!reveal||motion.matches||reveal.playState==='idle'?1:smooth((reveal.currentTime-reveal.effect.getTiming().delay-740)/1660);
  const shell=smooth((progress-.91)/.09);
  const c=ctx,lon=angle*rad,co=Math.cos(lon),si=Math.sin(lon),ct=Math.cos(tilt*rad),st=Math.sin(tilt*rad);
  const project=([x,y,z])=>{let q=x*si+z*co;return [(x*co-z*si)*305,(q*st-y*ct)*305,q*ct+y*st]};

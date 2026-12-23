@@ -94,32 +94,52 @@ aside{display:none}
 h2{margin:18px 0}
 }
 @media(max-height:520px) and (orientation:landscape){.intro{top:28%}.intro p{font-size:14px}.tags{display:none}#scene{width:85vh;left:64%}.title div{font-size:16vh}.title a{padding:7px 12px}aside{display:none}}
+.load-ring{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:no-preference){
 /* Animate the actual hero wordmark so the landing never switches elements. */
 @supports (height:1svh) and selector(:has(:target)){
+ html{--loading:1.12s}
+ html:not(:has(:target)) .load-ring{
+  display:block;position:absolute;inset:50% auto auto 50%;width:1.16em;height:1.16em;
+  transform:translate(-50%,-50%);pointer-events:none;
+  animation:ring-exit .36s var(--loading) ease-out forwards;
+ }
+ .progress{stroke-dasharray:100;animation:ring-fill 1.06s cubic-bezier(.28,.1,.17,1) both}
+ html:not(:has(:target)) .word{
+  display:block;transform-origin:.36em 50%;
+  animation:open-name .67s var(--loading) cubic-bezier(.48,0,.18,1) backwards;
+ }
+ html:not(:has(:target)) .word span{
+  display:inline-block;animation:spell .56s calc(var(--loading) + .06s) ease-out backwards;
+ }
+ @keyframes ring-fill{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+ @keyframes ring-exit{to{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+ @keyframes open-name{from{transform:translateX(calc(50% - .36em)) scale(.65)}to{transform:none}}
+ @keyframes spell{from{clip-path:inset(-20% 100% -20% 0);opacity:0}to{clip-path:inset(-20% -20% -20% 0);opacity:1}}
  #home{--lift:-43.5svh;--globe-x:-9vw;--globe-y:4svh}
  @media(max-width:760px){#home{--lift:-43svh;--globe-x:0px;--globe-y:-3svh;--map-scale:.89}}
  html:not(:has(:target)) .title div{
   white-space:nowrap;
-  animation:dock 2.7s both;
+  animation:dock 2.7s var(--loading) both;
  }
- html:not(:has(:target)) #scene{animation:resolve 2.7s backwards}
+ html:not(:has(:target)) #scene{animation:resolve 2.7s var(--loading) backwards}
  html:not(:has(:target)) :is(header,aside,.intro,.title a,.tile,#rotate-tip){
-  animation-name:unveil;animation-duration:.72s;animation-delay:2.03s;
+  animation-name:unveil;animation-duration:.72s;animation-delay:calc(var(--loading) + 2.03s);
   animation-timing-function:cubic-bezier(.22,.72,.22,1);animation-fill-mode:backwards;
  }
  html:not(:has(:target)) .tile{
-  animation:unveil .8s 2.14s backwards,hovering 7s ease-in-out infinite alternate;
+  animation:unveil .8s calc(var(--loading) + 2.14s) backwards,hovering 7s ease-in-out infinite alternate;
  }
  @keyframes dock{
   0%,34%{transform:translate(calc(50vw - var(--pad) + .06em - 50%),calc(var(--lift) + 50%)) scale(.84);animation-timing-function:cubic-bezier(.65,0,.16,1)}
-  0%{opacity:0;filter:blur(8px)}
-  20%{opacity:1;filter:blur(0)}
+
   100%{transform:none}
  }
  @keyframes resolve{
-  0%,30%{opacity:.35;transform:translate(-50%,-50%) translate(var(--globe-x),var(--globe-y)) scale(var(--map-scale,1.36));animation-timing-function:cubic-bezier(.54,0,.16,1)}
+  0%,10%{opacity:0}
+  30%{opacity:.35}
+  0%,30%{transform:translate(-50%,-50%) translate(var(--globe-x),var(--globe-y)) scale(var(--map-scale,1.36));animation-timing-function:cubic-bezier(.54,0,.16,1)}
   58%{opacity:.68}
   100%{opacity:1;transform:translate(-50%,-50%)}
  }
