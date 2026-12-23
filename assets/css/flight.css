@@ -118,7 +118,7 @@ h2{margin:18px 0}
  @keyframes open-name{from{transform:translateX(calc(50% - .36em)) scale(.65)}to{transform:none}}
  @keyframes spell{from{clip-path:inset(-20% 100% -20% 0);opacity:0}to{clip-path:inset(-20% -20% -20% 0);opacity:1}}
  #home{--lift:-43.5svh;--globe-x:-9vw;--globe-y:4svh}
- @media(max-width:760px){#home{--lift:-43svh;--globe-x:0px;--globe-y:-3svh;--map-scale:.89}}
+ @media(max-width:760px){#home{--lift:-43svh;--globe-x:0px;--globe-y:-3svh}}
  html:not(:has(:target)) .title div{
   white-space:nowrap;
   animation:dock 2.7s var(--loading) both;
@@ -139,7 +139,7 @@ h2{margin:18px 0}
  @keyframes resolve{
   0%,10%{opacity:0}
   30%{opacity:.35}
-  0%,30%{transform:translate(-50%,-50%) translate(var(--globe-x),var(--globe-y)) scale(var(--map-scale,1.36));animation-timing-function:cubic-bezier(.54,0,.16,1)}
+  0%,30%{transform:translate(-50%,-50%) translate(var(--globe-x),var(--globe-y)) scale(var(--map-scale,2));animation-timing-function:cubic-bezier(.54,0,.16,1)}
   58%{opacity:.68}
   100%{opacity:1;transform:translate(-50%,-50%)}
  }

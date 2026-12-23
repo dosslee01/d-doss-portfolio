@@ -73,7 +73,18 @@ canvas.addEventListener('keydown',e=>{
  rotate(keys[e.key]);canvas.parentNode.classList.add('used');draw(motion.matches?0:performance.now());
 });
 function resize(){
- size=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));
+ const scene=canvas.parentElement,home=scene.parentElement;
+ // The flat projection spans 942 by 440 units in a 1000-unit square.
+ // Cover both dimensions without stretching the continents.
+ const side=canvas.clientWidth;
+ if(!side)return;
+ const cover=Math.max(home.clientWidth/.942,home.clientHeight/.44)*1.015;
+ scene.style.setProperty('--map-scale',cover/side);
+ scene.style.setProperty('--globe-x',(home.clientWidth/2-scene.offsetLeft)+'px');
+ scene.style.setProperty('--globe-y',(home.clientHeight/2-scene.offsetTop)+'px');
+ const opening=reveal && reveal.playState!=='finished' && reveal.playState!=='idle';
+ const base=side*Math.min(devicePixelRatio,2);
+ size=Math.round(opening?Math.max(base,Math.min(cover,1800)):base);
  canvas.width=canvas.height=size;
  ctx.setTransform(size/1000,0,0,size/1000,size/2,size/2);draw(0);
 }
@@ -160,5 +171,8 @@ function start(){
  if(motion.matches)draw(0);
  else animation=requestAnimationFrame(frame);
 }
-new ResizeObserver(resize).observe(canvas);
+const sizing=new ResizeObserver(resize);
+sizing.observe(canvas);
+sizing.observe($('#home'));
+if(reveal)reveal.addEventListener('finish',resize,{once:true});
 resize();motion.addEventListener('change',start);start();
