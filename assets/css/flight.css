@@ -185,3 +185,6 @@ canvas:focus-visible{outline:1px solid #8fe4ce;outline-offset:-18%;border-radius
 #rotate-tip{position:absolute;top:83%;left:50%;transform:translateX(-50%);font:12px Arial;letter-spacing:.02em;color:#c0c8cb;white-space:nowrap;pointer-events:none;transition:opacity .35s}
 #scene.used #rotate-tip{opacity:0}
 @media(pointer:coarse){#rotate-tip{font-size:11px}}
+
+/* Monochrome world map and globe; preserve colored floating cards. */
+#scene canvas { filter: grayscale(1); }
