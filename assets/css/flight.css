@@ -99,3 +99,10 @@ section:not(#home)>div{animation:arrival linear both;animation-timeline:view();a
 }
 }
 @media(max-width:760px){.intro p{max-width:32ch}.tile{font-size:min(3vw,1.78svh)}}
+
+canvas{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:1px solid #8fe4ce;outline-offset:-18%;border-radius:50%}
+#rotate-tip{position:absolute;top:83%;left:50%;transform:translateX(-50%);font:12px Arial;letter-spacing:.02em;color:#c0c8cb;white-space:nowrap;pointer-events:none;transition:opacity .35s}
+#scene.used #rotate-tip{opacity:0}
+@media(pointer:coarse){#rotate-tip{font-size:11px}}

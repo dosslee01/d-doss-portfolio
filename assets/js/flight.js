@@ -44,16 +44,48 @@ for(const [lat,...edges] of rows){
 }
 const cities=[[100,6],[139,36],[55,25],[151,-34],[77,28],[121,14],[104,1],[37,56],[18,-34],[127,37],[116,40],[106,-6]];
 const nodes=cities.map(([lon,lat])=>[Math.sin(lon*rad)*Math.cos(lat*rad),Math.sin(lat*rad),Math.cos(lon*rad)*Math.cos(lat*rad)]);
-let size,angle=97,offset=0,goal=0,tilt=14;
+let size,angle=97,tilt=14,drag=null,speed=0,resumeAt=0;
+function rotate(delta){
+ angle=((angle+delta)%360+360)%360;
+ canvas.setAttribute('aria-valuenow',Math.round(angle));
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||drag)return;
+ canvas.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,x:e.clientX,time:e.timeStamp};
+ speed=0;
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const delta=(drag.x-e.clientX)*300/canvas.clientWidth;
+ if(!delta)return;
+ const elapsed=Math.max(8,e.timeStamp-drag.time);
+ speed=Math.max(-.42,Math.min(.42,delta/elapsed));
+ drag.x=e.clientX;drag.time=e.timeStamp;
+ rotate(delta);
+ canvas.parentNode.classList.add('used');
+ if(motion.matches)draw(0);
+});
+function endDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ if(e.type!=='pointerup'||e.timeStamp-drag.time>85||motion.matches)speed=0;
+ drag=null;
+ resumeAt=performance.now()+4200;
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,endDrag);
+canvas.addEventListener('keydown',e=>{
+ const keys={ArrowLeft:-10,ArrowRight:10,ArrowUp:10,ArrowDown:-10,Home:-angle,End:360-angle};
+ if(!Object.hasOwn(keys,e.key))return;
+ e.preventDefault();speed=0;resumeAt=performance.now()+4200;
+ rotate(keys[e.key]);canvas.parentNode.classList.add('used');draw(motion.matches?0:performance.now());
+});
 function resize(){
  size=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));
  canvas.width=canvas.height=size;
  ctx.setTransform(size/1000,0,0,size/1000,size/2,size/2);draw(0);
 }
-canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();goal=((e.clientX-r.x)/r.width-.5)*70};
-canvas.onpointerleave=()=>goal=0;
 function draw(t){
- const c=ctx,lon=(angle+offset)*rad,co=Math.cos(lon),si=Math.sin(lon),ct=Math.cos(tilt*rad),st=Math.sin(tilt*rad);
+ const c=ctx,lon=angle*rad,co=Math.cos(lon),si=Math.sin(lon),ct=Math.cos(tilt*rad),st=Math.sin(tilt*rad);
  const project=([x,y,z])=>{let q=x*si+z*co;return [(x*co-z*si)*305,(q*st-y*ct)*305,q*ct+y*st]};
  function disk(x,y,r,fill){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
  c.clearRect(-500,-500,1000,1000);
@@ -88,13 +120,22 @@ function draw(t){
  c.globalAlpha=1;
  if(front>0){disk(a,b,18,'#ff985736');disk(a,b,9,'#ff934b');disk(a,b,4,'#fff')}
 }
-let prev=0;
+let prev=0,animation;
 function frame(t){
- if(visible&&t-prev>32){
- const dt=Math.min(60,t-prev);prev=t;angle=97+Math.sin(t/11000)*29;offset+=(goal-offset)*.075;draw(t)
+ if(visible&&t-prev>=(drag||Math.abs(speed)>.01?15:32)){
+  const dt=Math.min(50,t-prev);prev=t;
+  if(!drag){
+   rotate(dt*(speed+(t > resumeAt ? .006 : 0)));
+   speed*=Math.exp(-dt/240);
+  }
+  draw(t);
  }
- if(!motion.matches)requestAnimationFrame(frame);
+ animation=requestAnimationFrame(frame);
 }
-function start(){playback();if(motion.matches){angle=97;offset=0;draw(0)}else requestAnimationFrame(frame)}
+function start(){
+ cancelAnimationFrame(animation);playback();speed=0;
+ if(motion.matches)draw(0);
+ else animation=requestAnimationFrame(frame);
+}
 new ResizeObserver(resize).observe(canvas);
 resize();motion.addEventListener('change',start);start();
