@@ -90,6 +90,17 @@ function resize(){
 }
 // Use the same clock as the moving wordmark, including when a tab is suspended.
 const reveal=$('#scene').getAnimations().find(a=>a.animationName==='resolve');
+// Read the progress of the intro animation, including after a tab switch.
+const counter=$('.preflight output');
+const trace=$('.trace').getAnimations()[0];
+function tick(){
+ if(!trace || trace.playState==='idle')return;
+ const fraction=trace.effect.getComputedTiming().progress??0;
+ const label=Math.floor(fraction*100)+'%';
+ if(counter.textContent!==label)counter.textContent=label;
+ if(trace.playState!=='finished')requestAnimationFrame(tick);
+}
+tick();
 function smooth(v){
  v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);
 }

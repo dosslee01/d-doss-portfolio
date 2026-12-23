@@ -94,29 +94,36 @@ aside{display:none}
 h2{margin:18px 0}
 }
 @media(max-height:520px) and (orientation:landscape){.intro{top:28%}.intro p{font-size:14px}.tags{display:none}#scene{width:85vh;left:64%}.title div{font-size:16vh}.title a{padding:7px 12px}aside{display:none}}
-.load-ring{display:none}
+.preflight{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:no-preference){
 /* Animate the actual hero wordmark so the landing never switches elements. */
 @supports (height:1svh) and selector(:has(:target)){
- html{--loading:1.12s}
- html:not(:has(:target)) .load-ring{
-  display:block;position:absolute;inset:50% auto auto 50%;width:1.16em;height:1.16em;
-  transform:translate(-50%,-50%);pointer-events:none;
-  animation:ring-exit .36s var(--loading) ease-out forwards;
+ html{--loading:2.48s}
+ html:not(:has(:target)) .preflight{
+  display:grid;position:absolute;inset:0;z-index:6;pointer-events:none;
+  align-items:center;grid-template-columns:1fr auto 1fr;padding:0 4vw;
+  background:#0c0c0d;font-size:clamp(16px,1.9vw,34px);line-height:1.12;letter-spacing:-.045em;
+  animation:depart 2.78s linear forwards;
  }
- .progress{stroke-dasharray:100;animation:ring-fill 1.06s cubic-bezier(.28,.1,.17,1) both}
- html:not(:has(:target)) .word{
-  display:block;transform-origin:.36em 50%;
-  animation:open-name .67s var(--loading) cubic-bezier(.48,0,.18,1) backwards;
+ .preflight>strong{justify-self:end;font-weight:500;font-size:1.12em;letter-spacing:-.06em}
+ .preflight>span,.preflight>strong{animation:focus-in .52s ease-out both}
+ .emblem{position:relative;display:grid;place-items:center;width:clamp(84px,9.5vw,17svh);aspect-ratio:1}
+ .emblem svg{position:absolute;width:100%;height:100%;animation:orbit-turn 2.4s cubic-bezier(.45,0,.28,1) both}
+ .emblem span{font-size:clamp(46px,5.5vw,9.5svh);font-weight:500;animation:focus-in .55s .09s both}
+ .emblem .trace{stroke-dasharray:100;stroke-dashoffset:100;animation:trace-path 2.34s ease-in-out forwards}
+ #orbit{stroke:inherit}
+ .emblem svg{stroke:#ffffff26}
+ .trace{stroke:#ffffffa6}
+ .preflight output{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font:clamp(12px,1vw,17px) monospace;letter-spacing:-.04em;color:#bfc0c2}
+ @keyframes trace-path{to{stroke-dashoffset:0}}
+ @keyframes orbit-turn{from{transform:rotate(-135deg) scale(.83)}to{transform:rotate(0) scale(1)}}
+ @keyframes focus-in{from{filter:blur(6px);opacity:0;transform:translateY(8px)}}
+ @keyframes depart{0%,87%{opacity:1}100%{opacity:0;visibility:hidden}}
+ @media(max-width:640px){
+  .preflight>span,.preflight>strong{font-size:clamp(12px,3.1vw,16px)}
+  .emblem{width:19vw}.emblem span{font-size:10vw}
  }
- html:not(:has(:target)) .word span{
-  display:inline-block;animation:spell .56s calc(var(--loading) + .06s) ease-out backwards;
- }
- @keyframes ring-fill{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
- @keyframes ring-exit{to{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
- @keyframes open-name{from{transform:translateX(calc(50% - .36em)) scale(.65)}to{transform:none}}
- @keyframes spell{from{clip-path:inset(-20% 100% -20% 0);opacity:0}to{clip-path:inset(-20% -20% -20% 0);opacity:1}}
  #home{--lift:-43.5svh;--globe-x:-9vw;--globe-y:4svh}
  @media(max-width:760px){#home{--lift:-43svh;--globe-x:0px;--globe-y:-3svh}}
  html:not(:has(:target)) .title div{
@@ -132,6 +139,8 @@ h2{margin:18px 0}
   animation:unveil .8s calc(var(--loading) + 2.14s) backwards,hovering 7s ease-in-out infinite alternate;
  }
  @keyframes dock{
+  0%{opacity:0;filter:blur(6px)}
+  18%{opacity:1;filter:blur(0)}
   0%,34%{transform:translate(calc(50vw - var(--pad) + .06em - 50%),calc(var(--lift) + 50%)) scale(.84);animation-timing-function:cubic-bezier(.65,0,.16,1)}
 
   100%{transform:none}
