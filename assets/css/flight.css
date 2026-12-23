@@ -63,13 +63,13 @@ article p,details p,dialog p{font-size:17px}
 article strong{font-weight:400;color:#8fe4ce}
 h3{margin:17px 0 10px}
 #about,#education{background:radial-gradient(ellipse at 90% 100%,#1a323c,transparent 72%),#0c1013}
-#project,#contact{display:flex;background:#090d13}
+#project{display:flex;background:#090d13}
 video,#project:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 #project:before{content:'';background:linear-gradient(90deg,#040a11eb,#040a1122);z-index:-1}
 #project p{color:#fff}
-#contact{justify-content:center;text-align:center;background:radial-gradient(ellipse at bottom,#214553,transparent 70%)}
-#contact p{margin:0 auto 30px}
-#contact h2{font-size:10vw}
+#contact{background:radial-gradient(ellipse at bottom,#214553,transparent 70%)}
+#contact p{margin:0 0 30px}
+
 dialog{max-width:min(540px,90vw);padding:32px;max-height:80dvh}
 dialog button{float:right}
 dialog::backdrop{background:#000b;backdrop-filter:blur(10px)}
@@ -84,7 +84,7 @@ section{grid-template-columns:1fr;align-content:center;padding:110px 7vw 72px;ga
 .net{left:8%}.sys{right:8%}
 .title{bottom:7%;gap:4vw}.title div{font-size:19vw}.title a{padding:10px;gap:7px;font-size:12px}
 aside{display:none}
-#contact h2{font-size:14vw}
+
 h2{margin:18px 0}
 #project:before{background:#040a1199}
 }
