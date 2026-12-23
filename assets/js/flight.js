@@ -18,15 +18,8 @@ document.querySelectorAll('.bars').forEach(bar=>{
  for(let i=0;i<27;i++){const el=document.createElement('i');el.style.height=20+Math.random()*80+'%';bar.append(el)}
 });
 let visible=true;
-const video=$('video');
-function playback(){
- if(!motion.matches&&!document.hidden&&$('#project').getBoundingClientRect().top<innerHeight&&$('#project').getBoundingClientRect().bottom>0)video.play().catch(()=>{});
- else video.pause();
-}
-document.addEventListener('visibilitychange',playback);
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting,intersectionRatio})=>{
  if(target.id==='home')visible=isIntersecting;
- if(target.id==='project')playback();
  $('aside a[href="#'+target.id+'"]').classList.toggle('active',intersectionRatio>.45);
 }),{threshold:[0,.45,.65]});
 document.querySelectorAll('section').forEach(s=>{
@@ -133,7 +126,7 @@ function frame(t){
  animation=requestAnimationFrame(frame);
 }
 function start(){
- cancelAnimationFrame(animation);playback();speed=0;
+ cancelAnimationFrame(animation);speed=0;
  if(motion.matches)draw(0);
  else animation=requestAnimationFrame(frame);
 }
