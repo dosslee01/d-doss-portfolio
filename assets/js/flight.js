@@ -113,18 +113,18 @@ function draw(t){
  c.clearRect(-500,-500,1000,1000);
  c.globalAlpha=shell;
  let halo=c.createRadialGradient(0,0,300,0,0,440);
- halo.addColorStop(0,'#75ccff42');halo.addColorStop(.27,'#327da521');halo.addColorStop(1,'#468bff00');disk(0,0,440,halo);
+ halo.addColorStop(0,'#ffffff32');halo.addColorStop(.27,'#aaaaaa21');halo.addColorStop(1,'#ffffff00');disk(0,0,440,halo);
  let bg=c.createRadialGradient(62,60,50,0,0,305);
- bg.addColorStop(0,'#050a10');bg.addColorStop(.75,'#102032');bg.addColorStop(.95,'#224764');bg.addColorStop(1,'#99deff');
+ bg.addColorStop(0,'#050505');bg.addColorStop(.75,'#191919');bg.addColorStop(.95,'#505050');bg.addColorStop(1,'#eeeeee');
  disk(0,0,305,bg);
- c.strokeStyle='#b6dfff25';c.lineWidth=.85;
+ c.strokeStyle='#ffffff25';c.lineWidth=.85;
  for(let i=0;i<12;i++){
  c.beginPath();c.ellipse(0,0,305,Math.max(.1,305*Math.abs(Math.sin(lon+i*Math.PI/12))),Math.PI/2,0,Math.PI*2);c.stroke();
  }
  for(let i=-75;i<=75;i+=15){
  c.beginPath();c.ellipse(0,-305*ct*Math.sin(i*rad),305*Math.cos(i*rad),305*st*Math.cos(i*rad),0,0,Math.PI*2);c.stroke();
  }
- c.fillStyle='#bde7ff';
+ c.fillStyle='#ffffff';
  if(progress<1){
   // Bend the actual latitude and longitude grid from a plane to a sphere.
   const k=Math.max(.0001,progress),R=150+155*k*k;
@@ -156,13 +156,13 @@ function draw(t){
  const [x,y,z]=pts[i];if(front<0||z<0)continue;
  const u=(x+a)*.5+Math.sin(i*5)*90,v=(y+b)*.5-85-Math.abs(x-a)*.37;
  c.globalAlpha=shell*Math.min(1,z*6,front*6);
- c.strokeStyle='#a0ffe1ad';c.lineWidth=1.35;c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(u,v,x,y);c.stroke();
+ c.strokeStyle='#ffffffad';c.lineWidth=1.35;c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(u,v,x,y);c.stroke();
  const f=(t/2600+i*.37)%1,g=1-f;
  disk(g*g*a+2*g*f*u+f*f*x,g*g*b+2*g*f*v+f*f*y,2.6,'white');
- disk(x,y,7,'#78feda40');disk(x,y,3,'#baffea');
+ disk(x,y,7,'#ffffff40');disk(x,y,3,'#ffffff');
  }
  c.globalAlpha=shell;
- if(front>0){disk(a,b,18,'#ff985736');disk(a,b,9,'#ff934b');disk(a,b,4,'#fff')}
+ if(front>0){disk(a,b,18,'#ffffff36');disk(a,b,9,'#dddddd');disk(a,b,4,'#fff')}
  c.globalAlpha=1;
 }
 let prev=0,animation;
