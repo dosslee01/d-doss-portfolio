@@ -1,0 +1,21 @@
+/* The four skill cards travel on one tilted orbit, with front/back depth. */
+#scene.skill-orbit-ready{isolation:isolate}
+#scene.skill-orbit-ready>canvas{position:relative;z-index:3}
+#scene.skill-orbit-ready #rotate-tip{z-index:22}
+#scene.skill-orbit-ready .tile{
+ left:50%;top:50%;animation:none!important;translate:none;scale:1;
+ transform-origin:center;will-change:transform,opacity;
+ transition:visibility .45s;pointer-events:none;
+}
+.skill-orbit-track{
+ position:absolute;left:50%;top:50%;width:var(--skill-ring-w,80%);height:var(--skill-ring-h,32%);
+ border:1px solid #d9e3ed5c;border-radius:50%;
+ transform:translate(-50%,-50%) rotate(-19deg);
+ pointer-events:none;opacity:1;transition:opacity .85s ease;
+}
+.skill-orbit-track.back{z-index:0;clip-path:inset(0 0 50% 0);border-color:#d9e3ed30}
+.skill-orbit-track.front{z-index:4;clip-path:inset(50% 0 0 0)}
+html.orbit-running #scene.skill-orbit-ready :is(.tile,.skill-orbit-track){opacity:0!important;visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ #scene.skill-orbit-ready .tile,.skill-orbit-track{will-change:auto}
+}
