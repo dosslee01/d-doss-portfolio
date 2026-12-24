@@ -1,4 +1,4 @@
-.orbit-hud{display:none}
+.orbit-hud,.orbit-ring-back{display:none}
 html.orbit-intro .word{display:inline-block;position:relative;white-space:nowrap}
 .orbit-glyph{display:inline-block;position:relative;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
@@ -26,11 +26,13 @@ html.orbit-intro .word{display:inline-block;position:relative;white-space:nowrap
   }
   .orbit-ring{
    position:absolute;left:50%;top:50%;width:var(--orbit-diameter,260px);aspect-ratio:1;
-   transform:translate(-50%,-50%);border-radius:50%;
+   transform:translate(-50%,-50%) rotate(-19deg) scaleY(.40);border-radius:50%;
    background:conic-gradient(from -90deg,#eeeeee var(--orbit-progress,0%),#ffffff19 0);
    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 0);
    mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 0);
   }
+  .orbit-hud .orbit-ring{clip-path:inset(50% 0 0 0)}
+  html.orbit-intro.orbit-running .orbit-ring-back{display:block;z-index:0;clip-path:inset(0 0 50% 0);opacity:var(--orbit-ring-opacity,0);pointer-events:none}
   .orbit-hud output{position:absolute;left:50%;top:var(--orbit-caption,72%);transform:translateX(-50%);font:12px monospace;letter-spacing:.05em;color:#c2c2c2;}
   @keyframes orbit-backdrop{0%,66%{opacity:1}100%{opacity:0}}
  }
