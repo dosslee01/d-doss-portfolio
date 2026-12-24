@@ -107,20 +107,43 @@
   ring(m,1.65,[0,0,0],1,.45);ring(m,1.86,[0,0,0],1,.24);
   m.message=true;return m
  }
+ // Calculate one safe camera frame across the entire rotation range.
+ // Static framing avoids both hard canvas clipping and a distracting zoom while rotating.
+ function camera(m){
+  return {angle:m.message?-.38:m.wave?-.20:.50,pitch:m.wave?.09:m.book?.65:.27}
+ }
+ function projection(angle,pitch){
+  const ca=Math.cos(angle),sa=Math.sin(angle),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  return ([x,y,z])=>{
+   const xx=x*ca+z*sa,zz=-x*sa+z*ca,yy=y*cp-zz*sp,depth=y*sp+zz*cp,k=5/(5-depth);
+   return [xx*k,-yy*k,depth,k]
+  };
+ }
+ function frameBounds(m){
+  const corners=m.points.map(d=>d.p);
+  for(const l of m.lines)corners.push(l.a,l.b);
+  // Include the farthest animated wave, not just the fixed router geometry.
+  if(m.wave)for(let i=0;i<=48;i++){const a=Math.PI*.20+i/48*Math.PI*.60;corners.push([Math.cos(a)*1.68,.10+Math.sin(a)*1.68,.035])}
+  const cam=camera(m),bounds={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
+  for(let i=0;i<=16;i++)for(let j=0;j<=8;j++){
+   const project=projection(cam.angle-.43+i*.86/16,cam.pitch-.08+j*.16/8);
+   for(const p of corners){const [x,y]=project(p);bounds.left=Math.min(bounds.left,x);bounds.right=Math.max(bounds.right,x);bounds.top=Math.min(bounds.top,y);bounds.bottom=Math.max(bounds.bottom,y)}
+  }
+  return bounds
+ }
  const builders={network:about,wifi:project,servers:experience,book:education,mail:contact};
  const items=[...document.querySelectorAll('.section-art[data-art]')].map(el=>{
   const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d');
-  return {el,canvas,ctx,m:builders[el.dataset.art](),active:false,w:0,h:0,phase:0}
+  const m=builders[el.dataset.art]();return {el,canvas,ctx,m,bounds:frameBounds(m),active:false,w:0,h:0,phase:0}
  }).filter(s=>s.ctx);
  function draw(s,time){
   const {ctx,w,h,m}=s;if(!w||!h)return;
   ctx.clearRect(0,0,w,h);
-  const anim=reduce.matches?0:time, angle=(m.message?-.38:m.wave?-.20:.50)+Math.sin(anim*.32)*.43, pitch=(m.wave?.09:m.book?.65:.27)+Math.sin(anim*.24)*.08;
-  const ca=Math.cos(angle),sa=Math.sin(angle),cp=Math.cos(pitch),sp=Math.sin(pitch),size=Math.min(w/4.05,h/(m.wave?3.30:2.76));
-  const project=([x,y,z])=>{
-   const xx=x*ca+z*sa,zz=-x*sa+z*ca,yy=y*cp-zz*sp,depth=y*sp+zz*cp,scale=5/(5-depth);
-   return [w*.5+xx*size*scale,h*.52-yy*size*scale,depth,scale]
-  };
+  const anim=reduce.matches?0:time,cam=camera(m),bounds=s.bounds;
+  const view=projection(cam.angle+Math.sin(anim*.32)*.43,cam.pitch+Math.sin(anim*.24)*.08);
+  const pad=Math.max(12,Math.min(w,h)*.06),size=Math.min((w-2*pad)/(bounds.right-bounds.left),(h-2*pad)/(bounds.bottom-bounds.top))*.99;
+  const ox=w/2-(bounds.left+bounds.right)*size/2,oy=h/2-(bounds.top+bounds.bottom)*size/2;
+  const project=p=>{const [x,y,depth,k]=view(p);return [ox+x*size,oy+y*size,depth,k]};
   const shade=z=>clamp(.85+z*.18,.40,1);
   const stroke=(a,b,opacity,width)=>{
    const p=project(a),q=project(b);ctx.strokeStyle='rgba(239,245,250,'+clamp(opacity*1.45*shade((p[2]+q[2])/2))+')';ctx.lineWidth=width*1.10;
@@ -130,7 +153,7 @@
    const [x,y,z,k]=p;ctx.globalAlpha=clamp(opacity*1.23*shade(z));ctx.beginPath();ctx.arc(x,y,Math.max(.45,r*k*clamp(size/75,.77,1.42)),0,TAU);ctx.fill()
   };
   // A gentle radial bloom around each animated sculpture.
-  const glow=ctx.createRadialGradient(w*.5,h*.49,0,w*.5,h*.49,Math.min(w,h)*.49);glow.addColorStop(0,'rgba(227,239,249,.062)');glow.addColorStop(1,'rgba(227,239,249,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  const glow=ctx.createRadialGradient(w*.5,h*.49,0,w*.5,h*.49,Math.min(w,h)*.45);glow.addColorStop(0,'rgba(227,239,249,.062)');glow.addColorStop(1,'rgba(227,239,249,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   m.lines.forEach(l=>stroke(l.a,l.b,l.opacity,l.width));
   ctx.fillStyle='#f5f8fb';
   const points=m.points.map(d=>({p:project(d.p),r:d.r,a:d.a})).sort((a,b)=>a.p[2]-b.p[2]);
