@@ -1,0 +1,34 @@
+/* The first letter is the loading indicator and remains the actual hero wordmark. */
+@media (prefers-reduced-motion:no-preference){
+ @supports (height:1svh) and selector(:has(:target)){
+  html:not(:has(:target)) .emblem svg{visibility:hidden}
+  html:not(:has(:target)) .word>.loading-d{
+   display:inline-block;
+   padding:0 .12em 0 0;
+   margin-right:-.12em;
+   transform-origin:50% 12%;
+   color:#fafafa;
+   animation:d-rise 2.18s cubic-bezier(.29,.12,.25,1) both;
+  }
+  @supports ((background-clip:text) or (-webkit-background-clip:text)){
+   html:not(:has(:target)) .word>.loading-d{
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    background-image:linear-gradient(to bottom,#565657 0%,#565657 48%,#fafafa 52%,#fafafa 100%);
+    background-size:100% 200%;
+    background-position:50% 0%;
+    background-repeat:no-repeat;
+    -webkit-background-clip:text;
+    background-clip:text;
+    animation:d-rise 2.18s cubic-bezier(.29,.12,.25,1) both,d-fill 2.62s ease-in-out both;
+   }
+  }
+  @keyframes d-rise{
+   0%{opacity:0;transform:translateY(100svh) scaleX(.72) scaleY(3.7)}
+   28%{opacity:1;transform:translateY(1.18em) scaleX(.74) scaleY(3.1)}
+   64%{transform:translateY(.02em) scaleX(.93) scaleY(1.65)}
+   100%{opacity:1;transform:translateY(0) scale(1)}
+  }
+  @keyframes d-fill{from{background-position:50% 12%}to{background-position:50% 100%}}
+ }
+}
