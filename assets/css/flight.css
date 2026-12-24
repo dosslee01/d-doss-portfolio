@@ -99,26 +99,45 @@ h2{margin:18px 0}
 @media(prefers-reduced-motion:no-preference){
 /* Animate the actual hero wordmark so the landing never switches elements. */
 @supports (height:1svh) and selector(:has(:target)){
- html{--loading:2.48s}
+ html{--loading:2.8s;--open:calc(var(--loading) + .13s)}
  html:not(:has(:target)) .preflight{
   display:grid;position:absolute;inset:0;z-index:6;pointer-events:none;
   align-items:center;grid-template-columns:1fr auto 1fr;padding:0 4vw;
-  background:#0c0c0d;font-size:clamp(16px,1.9vw,34px);line-height:1.12;letter-spacing:-.045em;
-  animation:depart 2.78s linear forwards;
+  background:transparent;font-size:clamp(16px,1.9vw,34px);line-height:1.12;letter-spacing:-.045em;
+  animation:depart .01s calc(var(--open) + .88s) forwards;
+ }
+ /* Two matte shutters open around the same continuous D wordmark. */
+ .preflight::before,.preflight::after{
+  content:"";position:absolute;left:0;right:0;height:calc(50% + 1px);background:#0c0c0d;
+  z-index:0;will-change:transform;
+ }
+ .preflight::before{top:0;animation:shutter-up .88s var(--open) cubic-bezier(.77,0,.18,1) forwards}
+ .preflight::after{bottom:0;animation:shutter-down .88s var(--open) cubic-bezier(.77,0,.18,1) forwards}
+ .preflight>span,.preflight>strong,.emblem,.preflight output{position:relative;z-index:2}
+ .preflight .aperture{
+  position:absolute;top:50%;left:0;width:100%;height:1px;z-index:1;
+  background:linear-gradient(90deg,#ffffff00,#ffffff82 24%,#ffffff00 43%,#ffffff00 57%,#ffffff82 76%,#ffffff00);
+  transform:scaleX(0);animation:aperture-scan 1.02s 1.92s cubic-bezier(.65,0,.22,1) both;
  }
  .preflight>strong{justify-self:end;font-weight:500;font-size:1.12em;letter-spacing:-.06em}
- .preflight>span,.preflight>strong{animation:focus-in .52s ease-out both}
+ .preflight>span,.preflight>strong{animation:focus-in .58s .1s ease-out both,focus-out .35s 2.48s ease-in forwards}
  .emblem{position:relative;display:grid;place-items:center;width:clamp(84px,9.5vw,17svh);aspect-ratio:1}
- .emblem svg{position:absolute;width:100%;height:100%;animation:orbit-turn 2.4s cubic-bezier(.45,0,.28,1) both}
- .emblem .trace{stroke-dasharray:100;stroke-dashoffset:100;animation:trace-path 2.34s ease-in-out forwards}
+ .emblem svg{position:absolute;width:100%;height:100%;animation:orbit-turn 2.64s cubic-bezier(.45,0,.28,1) both,seal-out .32s 2.72s ease-in forwards}
+ .emblem .trace{stroke-dasharray:100;stroke-dashoffset:100;animation:trace-path 2.62s ease-in-out forwards}
  #orbit{stroke:inherit}
  .emblem svg{stroke:#ffffff26}
  .trace{stroke:#ffffffa6}
- .preflight output{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font:clamp(12px,1vw,17px) monospace;letter-spacing:-.04em;color:#bfc0c2}
+ .preflight output{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font:clamp(12px,1vw,17px) monospace;letter-spacing:-.04em;color:#bfc0c2;animation:counter-out .32s 2.73s ease-in forwards}
  @keyframes trace-path{to{stroke-dashoffset:0}}
  @keyframes orbit-turn{from{transform:rotate(-135deg) scale(.83)}to{transform:rotate(0) scale(1)}}
  @keyframes focus-in{from{filter:blur(6px);opacity:0;transform:translateY(8px)}}
- @keyframes depart{0%,87%{opacity:1}100%{opacity:0;visibility:hidden}}
+ @keyframes focus-out{to{opacity:0;transform:translateY(-7px)}}
+ @keyframes seal-out{to{opacity:0;scale:1.14}}
+ @keyframes counter-out{to{opacity:0;translate:0 6px}}
+ @keyframes aperture-scan{0%{opacity:0;transform:scaleX(.03)}18%{opacity:.8}76%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+ @keyframes shutter-up{to{transform:translateY(-101%)}}
+ @keyframes shutter-down{to{transform:translateY(101%)}}
+ @keyframes depart{to{visibility:hidden;opacity:0}}
  @media(max-width:640px){
   .preflight>span,.preflight>strong{font-size:clamp(12px,3.1vw,16px)}
   .emblem{width:19vw}
@@ -164,8 +183,8 @@ h2{margin:18px 0}
   100%{transform:none}
  }
  @keyframes resolve{
-  0%,10%{opacity:0}
-  30%{opacity:.35}
+  0%{opacity:0}
+  13%,30%{opacity:.45}
   0%,30%{transform:translate(-50%,-50%) translate(var(--globe-x),var(--globe-y)) scale(var(--map-scale,2));animation-timing-function:cubic-bezier(.54,0,.16,1)}
   58%{opacity:.68}
   100%{opacity:1;transform:translate(-50%,-50%)}
