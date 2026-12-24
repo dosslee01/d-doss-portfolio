@@ -1,0 +1,37 @@
+.orbit-hud{display:none}
+html.orbit-intro .word{display:inline-block;position:relative;white-space:nowrap}
+.orbit-glyph{display:inline-block;position:relative;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ @supports (height:1svh) and selector(:has(:target)){
+  html.orbit-intro:not(:has(:target)){--loading:3.1s}
+  html.orbit-intro:not(:has(:target)) .preflight{display:none}
+  html.orbit-intro:not(:has(:target)) .title div,
+  html.orbit-intro:not(:has(:target)) .title .word,
+  html.orbit-intro:not(:has(:target)) .title .word span,
+  html.orbit-intro:not(:has(:target)) #scene{animation:none}
+  html.orbit-intro:not(:has(:target)) .title{z-index:7}
+  html.orbit-intro:not(:has(:target)) #scene{z-index:1}
+  html.orbit-intro:not(:has(:target)) #home::before{
+   content:"";position:absolute;inset:0;background:#0c0c0d;
+   pointer-events:none;animation:orbit-backdrop 4.7s both;
+  }
+  html.orbit-intro:not(:has(:target)) :is(header,aside,.intro,.title a,#rotate-tip){
+   animation:unveil .72s 4.05s backwards;
+  }
+  html.orbit-intro:not(:has(:target)) .tile{
+   animation:unveil .8s 4.18s backwards,hovering 7s ease-in-out infinite alternate;
+  }
+  html.orbit-intro.orbit-running .orbit-hud{
+   display:block;position:absolute;inset:0;z-index:2;pointer-events:none;
+  }
+  .orbit-ring{
+   position:absolute;left:50%;top:50%;width:var(--orbit-diameter,260px);aspect-ratio:1;
+   transform:translate(-50%,-50%);border-radius:50%;
+   background:conic-gradient(from -90deg,#eeeeee var(--orbit-progress,0%),#ffffff19 0);
+   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 0);
+   mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 0);
+  }
+  .orbit-hud output{position:absolute;left:50%;top:var(--orbit-caption,72%);transform:translateX(-50%);font:12px monospace;letter-spacing:.05em;color:#c2c2c2;}
+  @keyframes orbit-backdrop{0%,66%{opacity:1}100%{opacity:0}}
+ }
+}
