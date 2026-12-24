@@ -37,3 +37,7 @@ html.orbit-intro .word{display:inline-block;position:relative;white-space:nowrap
   @keyframes orbit-backdrop{0%,66%{opacity:1}100%{opacity:0}}
  }
 }
+
+/* Particle wordmark overlay, only present during the introduction. */
+.orbit-particles{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;touch-action:auto;cursor:default}
+html.orbit-intro.orbit-running .orbit-particles{display:block}
