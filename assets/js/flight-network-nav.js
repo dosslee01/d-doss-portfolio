@@ -2,9 +2,7 @@
 (() => {
  'use strict';
  const root=document.documentElement, sections=[...document.querySelectorAll('main>section')];
- const names=sections.map(section=>document.querySelector('#menu a[href=\"#'+section.id+'\"]')?.textContent||section.id);
  const menu=[...document.querySelectorAll('#menu a')], side=[...document.querySelectorAll('aside a')];
- const title=document.querySelector('.ti-section-name');
  let frame=0,current=-1;
  function render(){
   frame=0;
@@ -15,7 +13,6 @@
   sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=guide)index=i});
   if(index!==current){
    current=index;
-   title.textContent=names[index];
    [...menu,...side].forEach(a=>{if(a.hash==='#'+sections[index].id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
   }
  }
