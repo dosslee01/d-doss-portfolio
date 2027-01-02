@@ -57,3 +57,5 @@ html.network-edition main,html.network-edition[data-theme="light"] main{
  .network-edition .topo-readout{flex-direction:column;align-items:flex-start}
 }
 @media(min-width:1101px){.network-edition header .ti-site-status{margin-left:auto}}
+/* End the hero just below the globe's rotation hint. */
+html.network-edition #home{min-height:calc(var(--ed-center) + var(--ed-scene) * .33 + 36px)}
