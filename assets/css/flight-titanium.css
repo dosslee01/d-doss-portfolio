@@ -114,3 +114,37 @@ html.titanium main,html.titanium[data-theme="light"] main{
 .titanium .career-timeline article small:before{display:none}
 @media(min-width:761px){.titanium #rotate-tip{left:64%}}
 @media(max-width:760px) and (max-height:650px){.titanium .intro{top:13%}.titanium #scene{top:55%;width:min(108vw,63svh)}}
+
+/* Self-hosted editorial typography: Manrope displays, Inter reading text. */
+@font-face{font-family:"Titanium Manrope";src:url("/assets/fonts/manrope-400.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Titanium Manrope";src:url("/assets/fonts/manrope-700.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Titanium Inter";src:url("/assets/fonts/inter-400.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Titanium Inter";src:url("/assets/fonts/inter-700.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+html.titanium{
+ --ti-display:"Titanium Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --ti-body:"Titanium Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ font-family:var(--ti-body);font-weight:400;-webkit-font-smoothing:antialiased;
+}
+.titanium :is(h1,h2,h3,summary,.ti-footer-brand){font-family:var(--ti-display);font-weight:700;text-wrap:balance}
+.titanium h1{font-size:clamp(29px,3.05vw,62px);line-height:1.12;letter-spacing:-.045em}
+.titanium h2,.titanium .pro-intro h2{font-size:clamp(46px,5.25vw,96px);letter-spacing:-.048em;line-height:1.075;margin:17px 0 24px}
+.titanium :is(h3,summary){letter-spacing:-.035em;line-height:1.24}
+.titanium .career-timeline article h3{line-height:1.28}
+.titanium p{font-family:var(--ti-body);letter-spacing:-.008em;line-height:1.68;text-wrap:pretty}
+.titanium .intro p{line-height:1.48}
+.titanium :is(.ti-brand,.white,.panel-top,.ti-project-stats strong){font-weight:700}
+.titanium :is(.metric strong,.ti-project-stats strong){font-family:var(--ti-display);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.titanium :is(.tile strong,.skill-core){font-family:var(--ti-display);font-weight:700}
+.titanium .tile small{font-family:var(--ti-body)}
+.titanium .title .word{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:400}
+.titanium .ti-footer-brand{letter-spacing:-.04em}
+.titanium .contact-panel :is(input,textarea){font-family:var(--ti-body)}
+.titanium section:not(#home)>div:first-child>small{font-size:11px;letter-spacing:.12em}
+@media(max-width:760px){
+ .titanium h1{font-size:clamp(25px,7vw,34px)}
+ .titanium h2,.titanium .pro-intro h2{font-size:clamp(39px,8.9vw,62px);line-height:1.09;margin:14px 0 18px}
+ .titanium .intro p{font-size:15px;line-height:1.43}
+ .titanium .metric strong{font-size:clamp(22px,5.8vw,30px)}
+ .titanium .ti-project-stats strong{font-size:clamp(20px,6vw,26px)}
+}
+.titanium h1{font-weight:400;letter-spacing:-.04em}
