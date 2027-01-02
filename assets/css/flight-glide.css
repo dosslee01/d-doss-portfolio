@@ -1,6 +1,6 @@
 /* The stage sticks only for the movement between the two hero layouts. */
-html.glide #home{--stage-h:max(100svh,460px);--travel:clamp(340px,76svh,860px);align-content:start;min-height:0;height:calc(var(--stage-h) + var(--travel));overflow:visible}
-.glide .globe-stage{height:var(--stage-h);position:sticky;top:0;overflow:hidden;isolation:isolate}
+html.glide #home{--stage-h:max(100svh,460px);--travel:clamp(340px,76svh,860px);align-content:start;min-height:0;height:calc(var(--stage-h) + var(--travel) + var(--tail,0px));padding-bottom:var(--tail,0px);overflow:clip}
+.glide .globe-stage{height:var(--stage-h);position:sticky;top:0;overflow:visible;isolation:isolate}
 .glide #home #scene{left:50%;top:50%;width:min(102vw,115svh,1080px);transform:translate(-50%,-50%) translate3d(var(--glide-x,20vw),var(--glide-y,3svh),0) scale(var(--glide-scale,.75));will-change:transform}
 .glide .glide-copy{position:absolute;z-index:5;left:7vw;top:52%;width:38vw;translate:0 -50%;will-change:transform,opacity}
 .glide #home .title,.glide #home .intro{position:static;width:100%;text-align:left;transform:none}
@@ -32,3 +32,12 @@ html.glide #home{--stage-h:max(100svh,460px);--travel:clamp(340px,76svh,860px);a
  html.glide #home{--travel:0px}
  .glide .globe-stage{position:relative}
 }
+
+/* Move the live heading, description and links into a centered stack. */
+.glide #home .glide-copy :is(.title>div,h1,.ed-actions){width:fit-content}
+.glide #home .intro p{width:fit-content;text-wrap:balance}
+.glide #home .intro p span{display:inline-block}
+.glide #home .glide-copy{will-change:transform}
+.glide #home .title div{transform-origin:left center}
+.glide #home .globe-stage #scene{pointer-events:none}
+.glide #home .globe-stage #scene>canvas{pointer-events:auto}

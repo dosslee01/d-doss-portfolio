@@ -9,32 +9,58 @@
  // One native scroll track for the same globe, its skill cards and drag target.
  const track=home.parentElement,copy=home.querySelector('.glide-copy');
  const pose={x:0,y:0,scale:1};
+ const title=copy.querySelector('.title>div'),name=copy.querySelector('h1'),actions=copy.querySelector('.ed-actions');
+ const description=copy.querySelector('p');
+ const words=description.textContent.trim().split(/\s+/).map(text=>{
+  const span=document.createElement('span');span.textContent=text;return span
+ });
+ description.replaceChildren(...words.flatMap((span,i)=>i?[' ',span]:[span]));
  let dims,scrollFrame=0;
  function layout(){
   const w=home.clientWidth,h=home.clientHeight,side=scene.clientWidth;
   const phone=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:540px)').matches;
   const opening=phone?Math.min(w*1.025,Math.max(210,(h-copy.offsetHeight-115)*1.3)):Math.min(w*.54,h*.97);
   const y=phone?Math.max(copy.offsetTop+copy.offsetHeight+opening*.33+12,h*.60):h*.53;
-  dims={travel:track.offsetHeight-h,x:w*(phone ? .10 : .206),y:y-h*.5,scale:Math.min(1,opening/side),centerY:h*.035,phone};
+  const startTop=copy.offsetTop-(phone?0:copy.offsetHeight/2);
+  const endTop=phone?Math.max(84,h*.105):Math.min(144,Math.max(95,h*.124));
+  const endSize=side;
+  const center=endTop+copy.offsetHeight+(phone?35:56)+endSize*.305;
+  const tail=reduced.matches?0:Math.max(0,Math.ceil(center+endSize*.33+36-h));
+  track.style.setProperty('--tail',tail+'px');
+  // Measure each line without transforms so it can align smoothly in both directions.
+  const rows=new Map();
+  for(const span of words){
+   if(!rows.has(span.offsetTop))rows.set(span.offsetTop,[]);
+   rows.get(span.offsetTop).push(span)
+  }
+  const parts=[[title],[name],...rows.values(),[actions]].map(nodes=>{
+   const left=nodes[0].offsetLeft,last=nodes.at(-1),right=last.offsetLeft+last.offsetWidth;
+   return {nodes,dx:w/2-copy.offsetLeft-(left+right)/2}
+  });
+  dims={travel:track.offsetHeight-h-tail,x:w*(phone ? .10 : .206),y:y-h*.5,scale:Math.min(1,opening/side),
+   endScale:endSize/side,centerY:center-h*.5,phone,parts,lift:endTop-startTop};
   positionScene()
  }
  function positionScene(){
   scrollFrame=0;
   const d=dims,progress=d.travel>0?Math.min(1,Math.max(0,-track.getBoundingClientRect().top/d.travel)):0;
-  const t=Math.min(1,progress/.84),k=t*t*(3-2*t);
-  const fade=Math.min(1,progress/.54),opacity=1-fade*fade*(3-2*fade);
-  pose.x=d.x*(1-k);pose.y=d.y*(1-k)+d.centerY*k;pose.scale=d.scale+(1-d.scale)*k;
+  const easeStep=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)};
+  const k=easeStep(progress/.86),vertical=easeStep(progress/.66);
+  const horizontal=easeStep((progress-.18)/.68);
+  pose.x=d.x*(1-horizontal);
+  pose.y=d.y*(1-vertical)+d.centerY*vertical;
+  pose.scale=d.scale+(d.endScale-d.scale)*k;
   home.style.setProperty('--glide-x',pose.x+'px');
   home.style.setProperty('--glide-y',pose.y+'px');
   home.style.setProperty('--glide-scale',pose.scale);
-  copy.style.opacity=opacity;
-  copy.style.visibility=opacity===0?'hidden':'visible';
-  copy.style.transform='translate3d(0,'+(-fade*(d.phone?62:80))+'px,0)';
+  copy.style.transform='translate3d(0,'+(d.lift*vertical)+'px,0)';
+  for(const part of d.parts)for(const node of part.nodes)node.style.translate=(part.dx*horizontal)+'px 0';
  }
  function queueScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(positionScene)}
  layout();
  new ResizeObserver(layout).observe(copy);
  new ResizeObserver(layout).observe(home);
+ document.fonts.ready.then(layout);
  addEventListener('scroll',queueScroll,{passive:true});
  addEventListener('resize',layout);addEventListener('pageshow',layout);
  reduced.addEventListener('change',layout);
