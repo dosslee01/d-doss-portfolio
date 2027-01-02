@@ -96,24 +96,4 @@
    $('topo-info').textContent='Demo complete: the server responds to the client. This is an illustrative sequence, not a live traceroute.';
   }finally{tracing=false;btn.disabled=false}
  });
- const palette=$('command-palette'),input=$('command-input'),results=$('command-results');
- const choices=[...document.querySelectorAll('#menu a')].map(a=>({title:a.textContent,hash:a.hash,keywords:a.hash==='#toolkit'?'dns subnet http ssl https topology lookup calculator':a.hash==='#skills-lab'?'terminal commands skills':a.hash==='#dashboard'?'live status ping response uptime':a.hash==='#experience'?'internships job career':a.hash==='#education'?'university diploma resume cv':''}));
- let matches=[],active=0,previous=null;
- input.setAttribute('role','combobox');input.setAttribute('aria-controls','command-results');input.setAttribute('aria-expanded','true');input.setAttribute('aria-autocomplete','list');results.setAttribute('role','listbox');
- function go(choice){if(!choice)return;palette.close();if(location.hash===choice.hash)document.querySelector(choice.hash)?.scrollIntoView({behavior:'smooth'});else location.hash=choice.hash}
- function highlight(){[...results.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-selected',String(i===active)));const chosen=results.querySelector('#command-choice-'+active);if(chosen){input.setAttribute('aria-activedescendant',chosen.id);chosen.scrollIntoView({block:'nearest'})}else input.removeAttribute('aria-activedescendant')}
- function render(){
-  const q=input.value.trim().toLowerCase();matches=choices.filter(c=>(c.title+' '+c.keywords).toLowerCase().includes(q));active=0;results.replaceChildren();
-  if(!matches.length){const p=document.createElement('p');p.textContent='No matching sections.';results.append(p);highlight();return}
-  matches.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.id='command-choice-'+i;b.setAttribute('role','option');b.textContent=c.title;const arrow=document.createElement('span');arrow.textContent='↗';b.append(arrow);b.addEventListener('click',()=>go(c));results.append(b)});highlight();
- }
- function openPalette(){if(palette.open)return;if(document.querySelector('dialog[open]'))return;previous=document.activeElement;input.value='';palette.showModal();render();input.focus()}
- $('command-open').addEventListener('click',openPalette);
- $('command-menu').addEventListener('click',openPalette);
- $('command-close').addEventListener('click',()=>palette.close());
- palette.addEventListener('click',e=>{if(e.target===palette){const r=palette.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)palette.close()}});
- palette.addEventListener('close',()=>{const target=previous?.getClientRects().length?previous:$('toggle');target?.focus({preventScroll:true})});
- input.addEventListener('input',render);
- input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(matches.length){active=(active+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;highlight()}}else if(e.key==='Enter'){e.preventDefault();go(matches[active])}});
- document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(palette.open)palette.close();else openPalette()}});
 })();

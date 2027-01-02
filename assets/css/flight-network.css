@@ -3,10 +3,6 @@ html.network-edition main,html.network-edition[data-theme="light"] main{
  background-image:url("/assets/img/network-grain.png"),radial-gradient(ellipse 65% 15% at 50% 6%,#b8b4aa08,transparent),radial-gradient(ellipse 70% 20% at 100% 70%,#b8b4aa06,transparent);
  background-color:var(--ti-base)
 }
-.network-edition .command-trigger{display:none;font-size:12px;padding:9px 12px;gap:10px;white-space:nowrap}
-.network-edition kbd{font:10px/1.4 monospace;white-space:nowrap;padding:2px 5px;border:1px solid var(--ti-line);border-radius:4px;color:var(--ti-muted)}
-.network-edition #command-menu{width:100%;display:flex;justify-content:space-between;margin-top:8px;border-radius:10px;font-size:14px}
-@media(min-width:1280px){.network-edition .command-trigger{display:inline-flex}}
 .network-edition .skill-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;text-align:left}
 .network-edition .bento-card{min-width:0;position:relative;overflow:hidden;border:1px solid var(--ti-line);background:var(--ti-glass);border-radius:18px;padding:clamp(17px,2vw,27px);box-shadow:var(--ti-shadow);transition:transform .25s,border-color .25s}
 .network-edition .bento-card:hover{transform:translateY(-3px);border-color:var(--ti-metal)}
@@ -25,7 +21,7 @@ html.network-edition main,html.network-edition[data-theme="light"] main{
 .network-edition .tool-card form{display:grid;gap:10px}
 .network-edition .tool-card label{font-size:12px;color:var(--ti-muted);font-weight:700}
 .network-edition .tool-input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.network-edition .tool-card :is(input,select),.network-edition #command-input{width:100%;min-width:0;border:1px solid var(--ti-line);border-radius:9px;background:var(--pro-input);color:var(--ti-ink);font:14px var(--ti-body);padding:12px}
+.network-edition .tool-card :is(input,select){width:100%;min-width:0;border:1px solid var(--ti-line);border-radius:9px;background:var(--pro-input);color:var(--ti-ink);font:14px var(--ti-body);padding:12px}
 .network-edition .tool-card button{align-self:start;justify-self:start}
 .network-edition .tool-card p{font-size:14px;margin:0}
 .network-edition .tool-note{font-size:11px!important;line-height:1.5!important;color:var(--ti-muted);margin:0;max-width:none}
@@ -46,17 +42,6 @@ html.network-edition main,html.network-edition[data-theme="light"] main{
 .network-edition .topo-readout{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--ti-line);padding:18px 0}
 .network-edition .topo-readout p{font-size:14px;max-width:60ch;margin:7px 0 0}
 .network-edition .topo-readout button{white-space:nowrap}
-.network-edition #command-palette{width:min(550px,92vw);max-width:none;padding:22px;border-color:var(--ti-line);background:var(--ti-surface);color:var(--ti-ink);border-radius:19px;max-height:min(72dvh,640px)}
-.network-edition #command-palette::backdrop{background:#0008;backdrop-filter:blur(7px)}
-.network-edition .command-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.network-edition .command-head h2{font:700 23px var(--ti-display);margin:0}
-.network-edition .command-head button{padding:8px 13px}
-.network-edition .command-label{font-size:12px;color:var(--ti-muted);display:block;margin:0 0 8px}
-.network-edition #command-results{display:grid;gap:4px;margin-top:13px;max-height:34dvh;overflow:auto}
-.network-edition #command-results button{width:100%;border-radius:9px;justify-content:space-between;text-align:left;background:transparent;padding:10px 12px;border-color:transparent;font-size:14px}
-.network-edition #command-results button[aria-selected="true"]{border-color:var(--ti-line);background:var(--pro-input)}
-.network-edition #command-results p{font-size:14px;margin:9px}
-.network-edition .command-help{font-size:11px;color:var(--ti-muted);margin:13px 0 0}
 @media(max-width:760px){
  .network-edition #toolkit{padding:85px 6vw 55px}
  .network-edition .tool-grid{grid-template-columns:minmax(0,1fr)}
