@@ -1,0 +1,15 @@
+/* Eclipse test only. The original orbit entrance remains untouched. */
+html.eclipse-edition #home::before{animation:none!important;opacity:0!important}
+html.eclipse-edition:not(:has(:target)) :is(header,aside,.intro,.title div,.title .word,.title .word span,#scene,#rotate-tip){animation:none!important}
+html.eclipse-edition:not(:has(:target)) #scene .tile{animation:hovering 7s ease-in-out infinite alternate}
+#eclipse-intro{display:none}
+html.eclipse-edition.eclipse-running{overflow:hidden;scroll-behavior:auto!important}
+html.eclipse-running #eclipse-intro{display:block;position:fixed;inset:0;z-index:9999;pointer-events:none}
+#eclipse-intro .eclipse-backdrop{position:absolute;inset:0;background:#111;opacity:1}
+html[data-theme="light"] #eclipse-intro .eclipse-backdrop{background:#f5f3ef}
+#eclipse-intro canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:auto}
+html.eclipse-running :is(header,aside,.ti-progress,#home .intro,#home .ed-focus,#home .tile,#rotate-tip){opacity:0!important;visibility:hidden}
+html.eclipse-running #scene,html.eclipse-running #home .word{opacity:0}
+html.eclipse-running #home{overflow:visible}
+html.eclipse-running.eclipse-revealing :is(header,aside,.ti-progress,#home .intro,#home .ed-focus,#home .tile,#rotate-tip){visibility:visible;opacity:1!important;transition:opacity .48s ease}
+@media(prefers-reduced-motion:reduce){#eclipse-intro{display:none!important}}
