@@ -1,7 +1,5 @@
-/* Editorial edition — independent design experiment inspired by cinematic print typography. */
-@font-face{font-family:"D-Doss Editorial";src:url("/assets/fonts/cormorant-400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+/* Editorial edition — centered layout, with the original Titanium typography. */
 html.editorial{
- --ed-serif:"D-Doss Editorial",Georgia,"Times New Roman",serif;
  --ti-base:#111111;--ti-surface:#181818;--ti-ink:#f5f3ef;--ti-muted:#b3b2ae;--ti-line:#f4f3ef25;--ti-metal:#d3d1ca;
  --ti-glass:linear-gradient(155deg,#242424,#171717);--ti-shadow:0 18px 45px #0003;--pro-panel:#191919;--pro-input:#101010;
  --pro-ink:var(--ti-ink);--pro-soft:var(--ti-muted);--pro-accent:var(--ti-metal);--pro-line:var(--ti-line);
@@ -29,7 +27,7 @@ html.editorial main,html.editorial[data-theme="light"] main{
 .editorial #home .title div{
  font-size:clamp(90px,12vw,168px);line-height:.91;margin:0;letter-spacing:-.035em;
 }
-.editorial #home .title .word{font-family:var(--ed-serif);font-weight:400;letter-spacing:-.035em}
+.editorial #home .title .word{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:400;letter-spacing:-.065em}
 .editorial #home .intro{left:50%;top:264px;transform:translateX(-50%);width:min(90vw,590px);text-align:center;z-index:4}
 .editorial #home .intro h1{font-family:var(--ti-body);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
 .editorial #home .intro p{font-size:clamp(16px,1.45vw,21px);line-height:1.55;max-width:46ch;margin:10px auto 0;letter-spacing:-.018em}
@@ -43,21 +41,21 @@ html.editorial main,html.editorial[data-theme="light"] main{
 .editorial .ed-focus a{display:block;border-top:1px solid var(--ti-line);padding:17px 0 0;min-width:0;text-align:left}
 .editorial .ed-focus a:hover{background:transparent;border-color:var(--ti-metal)}
 .editorial .ed-focus span{display:block;color:var(--ti-muted);font:11px var(--ti-body);letter-spacing:.07em;text-transform:uppercase}
-.editorial .ed-focus strong{display:block;font:400 clamp(28px,3vw,47px)/1.15 var(--ed-serif);letter-spacing:-.025em;margin-top:10px}
+.editorial .ed-focus strong{display:block;font:700 clamp(23px,2.4vw,36px)/1.2 var(--ti-display);letter-spacing:-.025em;margin-top:10px}
 .editorial .ed-focus p{font-size:14px;margin:7px 0 0;line-height:1.5}
 .editorial.orbit-running .ed-focus{visibility:hidden}
 .editorial.orbit-running .orbit-ring{top:min(50svh,50%)}
 .editorial #home::before{background:var(--ti-base)!important}
 .editorial section:not(#home){padding:112px max(9vw,24px) 100px;min-height:min(830px,100svh);gap:clamp(30px,5vw,90px)}
 .editorial section:not(#home)>div:first-child>small{letter-spacing:.13em;font-size:11px}
-.editorial h2,.editorial .pro-intro h2{font-family:var(--ed-serif);font-size:clamp(58px,6.8vw,115px);font-weight:400;letter-spacing:-.035em;line-height:.94;margin:20px 0 29px}
-.editorial :is(h3,summary){font-family:var(--ed-serif);font-size:clamp(27px,3vw,43px);font-weight:400;letter-spacing:-.025em}
-.editorial .career-timeline article h3{font-family:var(--ed-serif);font-size:clamp(28px,3vw,43px);font-weight:400;line-height:1.13}
+.editorial h2,.editorial .pro-intro h2{font-family:var(--ti-display);font-size:clamp(46px,5.25vw,96px);font-weight:700;letter-spacing:-.048em;line-height:1.075;margin:20px 0 29px}
+.editorial :is(h3,summary){font-family:var(--ti-display);font-size:clamp(23px,2.2vw,36px);font-weight:700;letter-spacing:-.025em}
+.editorial .career-timeline article h3{font-family:var(--ti-display);font-size:clamp(23px,2.15vw,36px);font-weight:700;line-height:1.28}
 .editorial .ti-list,.editorial .career-timeline{background:transparent;border-radius:0;border:0;border-top:1px solid var(--ti-line);box-shadow:none;padding-top:16px}
 .editorial .career-timeline::before{background:var(--ti-line);top:23px;bottom:23px}
-.editorial .ti-list summary{font-family:var(--ed-serif);font-size:clamp(25px,2.6vw,40px);font-weight:400}
+.editorial .ti-list summary{font-family:var(--ti-display);font-size:clamp(20px,2vw,31px);font-weight:700}
 .editorial .pro-panel{border-radius:15px}
-.editorial .ti-footer-brand{font-family:var(--ed-serif);font-size:38px;font-weight:400;letter-spacing:-.035em}
+.editorial .ti-footer-brand{font-family:var(--ti-display);font-size:30px;font-weight:700;letter-spacing:-.035em}
 .editorial .section-art{opacity:.85}
 @media(max-width:1000px){
  .editorial #home .title{top:100px}
@@ -79,23 +77,23 @@ html.editorial main,html.editorial[data-theme="light"] main{
  .editorial .ed-focus{left:6%;right:6%;bottom:25px;grid-template-columns:1fr;gap:0}
  .editorial .ed-focus a{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;padding:11px 0;gap:8px}
  .editorial .ed-focus span{font-size:9px}
- .editorial .ed-focus strong{font-size:25px;margin:0}
+ .editorial .ed-focus strong{font-size:20px;margin:0}
  .editorial .ed-focus p{display:none}
  .editorial section:not(#home){min-height:auto;padding:84px 6vw 60px;gap:25px}
- .editorial h2,.editorial .pro-intro h2{font-size:clamp(52px,12vw,75px);margin:15px 0 20px}
+ .editorial h2,.editorial .pro-intro h2{font-size:clamp(39px,8.9vw,62px);margin:15px 0 20px}
  .editorial .career-timeline{padding:16px 18px 18px 32px}
 }
-@media(max-width:360px){.editorial #home .title{top:83px}.editorial #home .intro{top:167px}.editorial #home{--ed-center:calc(274px + var(--ed-scene)*.305)}.editorial .ed-focus strong{font-size:23px}}
+@media(max-width:360px){.editorial #home .title{top:83px}.editorial #home .intro{top:167px}.editorial #home{--ed-center:calc(274px + var(--ed-scene)*.305)}.editorial .ed-focus strong{font-size:18px}}
 /* Keep independent editorial typography ahead of the Titanium selectors. */
 html.titanium.editorial h2,html.titanium.editorial .pro-intro h2{
- font-family:var(--ed-serif);font-weight:400;letter-spacing:-.035em;line-height:1;
+ font-family:var(--ti-display);font-weight:700;letter-spacing:-.048em;line-height:1.075;
 }
-html.titanium.editorial :is(h3,summary){font-family:var(--ed-serif);font-weight:400}
+html.titanium.editorial :is(h3,summary){font-family:var(--ti-display);font-weight:700}
 .editorial #home{--ed-center:calc(420px + var(--ed-scene)*.305);min-height:calc(620px + var(--ed-scene)*.61)}
 @media(min-width:761px) and (max-width:1000px){.editorial #home{--ed-center:calc(400px + var(--ed-scene)*.305);min-height:calc(605px + var(--ed-scene)*.61)}}
 @media(max-width:760px){
  .editorial #home{--ed-center:calc(314px + var(--ed-scene)*.305);min-height:calc(540px + var(--ed-scene)*.61)}
- html.titanium.editorial h2,html.titanium.editorial .pro-intro h2{font-size:clamp(50px,12vw,75px)}
+ html.titanium.editorial h2,html.titanium.editorial .pro-intro h2{font-size:clamp(39px,8.9vw,62px)}
 }
 @media(max-width:360px){
  .editorial #home{--ed-center:calc(310px + var(--ed-scene)*.305)}
