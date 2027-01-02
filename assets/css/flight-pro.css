@@ -109,3 +109,11 @@ html.orbit-intro[data-theme="light"]{--pro-panel:#ffffffad;--pro-line:#273d492b;
  }
 }
 [hidden]{display:none!important}
+
+/* Live probe status: distinguish measured, waiting, paused and failed states. */
+.lab-note,.lab-caption{font-size:12px!important;line-height:1.6;color:var(--pro-soft);margin:10px auto!important}
+.lab-caption{font-size:11px!important;margin-top:16px!important;margin-bottom:0!important}
+#lab-indicator[data-state="failed"]{color:#fa9c99;border-color:#fa9c9950}
+html[data-theme="light"] #lab-indicator[data-state="failed"]{color:#a62f32;border-color:#a62f3250}
+#lab-indicator:is([data-state="waiting"],[data-state="paused"]){color:var(--pro-soft)}
+#lab-test:disabled{opacity:.65;cursor:wait}
