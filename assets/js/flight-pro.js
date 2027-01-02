@@ -134,12 +134,9 @@
  form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);prepared.value='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message');prepared.hidden=false;copy.hidden=false;$('#contact-status').textContent='Message prepared. This preview does not send messages. Copy it to use elsewhere.'});
  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(prepared.value);$('#contact-status').textContent='Message copied. Nothing was sent.'}catch{prepared.focus();prepared.select();$('#contact-status').textContent='Select and copy the prepared message manually. Nothing was sent.'}});
 
- // A subtle cursor halo, without replacing the normal pointer or affecting touch.
- const cursor=$('.pro-cursor');
- document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||motion.matches)return;cursor.style.transform='translate('+(e.clientX-11.5)+'px,'+(e.clientY-11.5)+'px)';cursor.classList.add('active');cursor.classList.toggle('on-link',!!e.target.closest('a,button,summary,input,textarea'))},{passive:true});
- document.addEventListener('pointerleave',()=>cursor.classList.remove('active'));
- document.addEventListener('visibilitychange',()=>{networkSync();labSync();cursor.classList.remove('active')});
+ document.addEventListener('visibilitychange',()=>{networkSync();labSync()});
  motion.addEventListener('change',()=>{networkSync();labSync()});
  new MutationObserver(palette).observe(root,{attributes:true,attributeFilter:['data-theme']});
  palette();
 })();
+
