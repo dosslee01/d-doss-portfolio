@@ -1,0 +1,63 @@
+/* Dark is the original portfolio palette; light uses a neutral silver/ink palette. */
+html.orbit-intro{color-scheme:dark}
+#theme-toggle.theme-toggle{gap:7px;padding:10px 13px;min-height:42px;white-space:nowrap}
+#theme-toggle svg{flex:none}
+#theme-toggle .theme-moon{display:none}
+html[data-theme="light"] #theme-toggle .theme-sun{display:none}
+html[data-theme="light"] #theme-toggle .theme-moon{display:block}
+#theme-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html.orbit-running #theme-toggle{visibility:hidden;pointer-events:none}
+html.orbit-intro[data-theme="light"]{color-scheme:light;background:#f4f6f7;color:#172129}
+html[data-theme="light"].orbit-intro main{
+ background:radial-gradient(ellipse 72% 11% at 56% 7%,#dce8ee,transparent),
+ radial-gradient(ellipse 94% 16% at 90% 33%,#dce7eb,transparent),
+ radial-gradient(ellipse 94% 17% at 90% 82%,#dde8ec,transparent),
+ radial-gradient(ellipse 85% 14% at 50% 100%,#dbe7ec,transparent),#f4f6f7;
+}
+html[data-theme="light"] header{background:linear-gradient(#f5f7f8e8,transparent)}
+html[data-theme="light"] :is(p,small,time,#rotate-tip){color:#49575e}
+html[data-theme="light"] #project p{color:#29383f}
+html[data-theme="light"] :is(time,small):before{background:#18856b;box-shadow:0 0 9px #18856b30}
+html[data-theme="light"] :is(button,.pill,.title a,.mark){background:#ffffff85;border-color:#17212926}
+html[data-theme="light"] :is(button,.pill,.title a,.mark):hover{background:#dce5ea}
+html[data-theme="light"] .white{background:#18252d;color:#ffffff;border-color:#18252d}
+html[data-theme="light"] .white:hover{background:#354951;color:#fff}
+html[data-theme="light"] b{background:#17212912}
+html[data-theme="light"] :is(nav,dialog){background:#f8fafbf7;color:#172129;border-color:#17212924;box-shadow:0 20px 80px #26374024}
+html[data-theme="light"] nav a:hover{background:#1721290d}
+html[data-theme="light"] dialog::backdrop{background:#24313e48}
+html[data-theme="light"] .tags span{color:#3e5058;border-color:#17212926}
+html[data-theme="light"] :is(details,article){border-color:#263a4632}
+html[data-theme="light"] article strong{color:#13705d}
+html[data-theme="light"] aside a:before{background:#17212958}
+html[data-theme="light"] aside a.active:before{background:#172129}
+html[data-theme="light"] #scene>canvas{filter:grayscale(1) invert(1)}
+html[data-theme="light"] .section-art canvas{filter:invert(1)}
+html[data-theme="light"] .tile{
+ background:linear-gradient(130deg,#ffffffed,#dce5ece3);border-color:#24364238;color:#16252e;
+ box-shadow:0 12px 32px #25334020;
+}
+html[data-theme="light"] .tile small{color:#34464f}
+html[data-theme="light"] .tile i{color:#53646d}
+html[data-theme="light"] .net{--accent:#147958}
+html[data-theme="light"] .sys{--accent:#b44d17}
+html[data-theme="light"] .code{--accent:#285a9b}
+html[data-theme="light"] .dns{--accent:#3558b0}
+html[data-theme="light"] .matrix{background:radial-gradient(#285a9b 26%,transparent 30%) 0 0/.42em .42em}
+html[data-theme="light"] .skill-orbit-track.front{border-color:#31434f75}
+html[data-theme="light"] .skill-orbit-track.back{border-color:#31434f30}
+html.orbit-intro[data-theme="light"]:not(:has(:target)) #home::before{background:#f1f4f6}
+html[data-theme="light"] .orbit-ring{background:conic-gradient(from -90deg,#293a43 var(--orbit-progress,0%),#293a4322 0)}
+html[data-theme="light"] .orbit-hud output{color:#40515b}
+html[data-theme="light"] .preflight::before,html[data-theme="light"] .preflight::after{background:#f1f4f6}
+@media(max-width:760px){
+ header time{display:none}
+ #theme-toggle.theme-toggle{margin-left:auto;padding:0;width:40px;height:40px;min-height:40px;flex-shrink:0}
+ #theme-toggle .theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:380px){
+ header{gap:6px}
+ header .mark{width:38px;height:38px;flex-shrink:0}
+ header #toggle,header .white{padding:10px;font-size:13px}
+ #theme-toggle.theme-toggle{width:36px;height:36px;min-height:36px}
+}
