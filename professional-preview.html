@@ -66,7 +66,7 @@
 <script defer src="/assets/js/flight-skill-orbit.js?v=1"></script>
 <link rel="stylesheet" href="/assets/css/flight-theme.css?v=1">
 <link rel="stylesheet" href="/assets/css/flight-pro.css?v=3">
-<script defer src="/assets/js/flight-pro.js?v=3"></script>
+<script defer src="/assets/js/flight-pro.js?v=4"></script>
 </head>
 <body>
 <header><a class="mark" href="#home" aria-label="D-Doss home">D</a><button id="toggle" aria-expanded="false" aria-controls="menu"><span>☰</span> Menu</button><time>Malaysia</time><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M19.07 4.93l-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.2 9.1 9.1 0 1 0 20.8 14.2Z"/></svg><span class="theme-label">Light</span></button><a class="white" href="#contact">Get in touch <svg aria-hidden="true" width="15" height="12" viewBox="0 0 15 12"><path d="M5 10L13 2M5 2H13V10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a></header>
@@ -119,7 +119,7 @@
 <figure class="section-art" data-art="wifi" aria-hidden="true"><canvas></canvas></figure>
 </section>
 <section id="dashboard" class="pro-section" aria-label="Live network operations dashboard">
-<div class="pro-intro"><small>04 / Network lab</small><h2>Systems<br>in motion.</h2><p>Real HTTP checks from your browser to d-doss.my, refreshed every 8 seconds while you view this section.</p><div class="lab-actions"><button id="lab-pause" type="button" aria-pressed="false">Pause checks</button><button id="lab-test" type="button">Run live test</button></div><p id="lab-result" role="status">Waiting for the first website check.</p><p class="lab-note">HTTP timings measure your browser's connection to the website, not ICMP ping or server CPU/RAM. Session success is not historical uptime.</p></div>
+<div class="pro-intro"><small>04 / Network lab</small><h2>Systems<br>in motion.</h2><p>Real HTTP checks from your browser to d-doss.my, refreshed every second while you view this section.</p><div class="lab-actions"><button id="lab-pause" type="button" aria-pressed="false">Pause checks</button><button id="lab-test" type="button">Run live test</button></div><p id="lab-result" role="status">Waiting for the first website check.</p><p class="lab-note">HTTP timings measure your browser's connection to the website, not ICMP ping or server CPU/RAM. Session success is not historical uptime.</p></div>
 <div class="pro-panel dashboard-panel"><div class="panel-top"><span><i></i> Live website checks</span><span id="lab-indicator" class="demo-status" data-state="waiting">WAITING</span></div><div class="metrics-grid">
 <div class="metric"><small>HTTP response time</small><strong id="metric-latency">—<em> ms</em></strong><canvas data-metric="latency" aria-hidden="true"></canvas></div>
 <div class="metric"><small>Time to headers</small><strong id="metric-headers">—<em> ms</em></strong><canvas data-metric="headers" aria-hidden="true"></canvas></div>

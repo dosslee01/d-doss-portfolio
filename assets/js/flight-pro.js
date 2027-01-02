@@ -54,6 +54,7 @@
  input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hist=Math.max(0,Math.min(history.length,hist+(e.key==='ArrowUp'?-1:1)));input.value=history[hist]||'';input.setSelectionRange(input.value.length,input.value.length)}});
 
  // Live, same-origin HTTP probes; no fabricated measurements or server metrics.
+ const CHECK_INTERVAL_MS=1000;
  const metricSpecs={latency:{unit:' ms'},headers:{unit:' ms'},status:{unit:'',max:1},success:{unit:'%',max:100}};
  const metrics=[...document.querySelectorAll('canvas[data-metric]')].map(canvas=>({canvas,key:canvas.dataset.metric,spec:metricSpecs[canvas.dataset.metric],values:[],ctx:canvas.getContext('2d')}));
  let paused=false,labVisible=false,timer=0,inFlight=false,attempts=0,successes=0,lastStart=0,seq=0;
@@ -116,8 +117,8 @@
  function labSync(){
   clearInterval(timer);timer=0;
   if(labVisible&&!paused&&!document.hidden){
-   if(!inFlight&&(!lastStart||performance.now()-lastStart>=8000))check();
-   timer=setInterval(()=>{if(!inFlight)check()},8000);
+   if(!inFlight&&(!lastStart||performance.now()-lastStart>=CHECK_INTERVAL_MS))check();
+   timer=setInterval(()=>{if(!inFlight)check()},CHECK_INTERVAL_MS);
   }else if(paused&&!inFlight)state('PAUSED','paused');
  }
  new IntersectionObserver(e=>{labVisible=e[0].isIntersecting;labSync()},{threshold:0}).observe($('#dashboard'));
